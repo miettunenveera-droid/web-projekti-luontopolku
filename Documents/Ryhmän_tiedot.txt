@@ -4,6 +4,7 @@ Ryhmän jäsenet 	- Henna Kuupirtti / hkuupirt25@students.oamk.fi
 		- Veera Miettunen / vemiettu24@students.oamk.fi
 		- Elli Ylä-Anttila / eylaantt25@students.oamk.fi
 		- Mikael Silfverberg / hsilfver25@students.oamk.fi
+		- Lassi Rautakoura / lrautako25@students.oamk.fi
 
 Pelisäännöt:
 
@@ -16,3 +17,4 @@ Arvosanatavoitteet:
 		Henna: 4-5 (minimi 3)
 		Mikael: 3 
 		Elli: 3
+		Lassi: 3-4
