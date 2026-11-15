@@ -10,11 +10,21 @@
 
 <header>
     <div class="logo">🌿 Luontopolku</div>
-    <nav>
-        <a href="tekijat.html" class="tekijat-btn">👥Tekijät</a>
-    </nav>
-</header>
 
+    <div class="header-right">
+
+        <details class="menu">
+            <summary>⋮</summary>
+
+            <div class="dropdown">
+                <a href="#">⚙️ Asetukset</a>
+                <a href="tekijat.html">👥 Tekijät</a>
+            </div>
+
+        </details>
+
+    </div>
+</header>
 <main>
 
     <h1>Tervetuloa Luontopolulle!</h1>
@@ -63,8 +73,116 @@
         </article>
 
     </section>
+<section class="daily-task">
 
+    <h2>🌟 Päivän luontotehtävä!</h2>
+
+    <p id="question" class="question"></p>
+
+    <div class="task-content">
+
+        <img id="taskImage" src="" alt="" class="task-image">
+
+        <div class="answers" id="answers"></div>
+
+    </div>
+
+    <p id="result" class="result"></p>
+
+</section>
 </main>
+<script>
 
+const questions = [
+
+{
+    question: "Mikä eläin on kuvassa?",
+    image: "../Kuvat/orava.jpg",
+    answers: ["Orava", "Kettu", "Hirvi"],
+    correct: "Orava"
+},
+
+{
+    question: "Mikä eläin on kuvassa?",
+    image: "../Kuvat/kettu2.jpg",
+    answers: ["Jänis", "Kettu", "Susi"],
+    correct: "Kettu"
+},
+
+{
+    question: "Mikä eläin on kuvassa?",
+    image: "../Kuvat/hirvi.jpg",
+    answers: ["Poro", "Hirvi", "Karhu"],
+    correct: "Hirvi"
+},
+
+{
+    question: "Mikä lintu on kuvassa?",
+    image: "../Kuvat/pollo.jpg",
+    answers: ["Varis", "Pöllö", "Lokki"],
+    correct: "Pöllö"
+},
+
+{
+    question: "Mikä eläin on kuvassa?",
+    image: "../Kuvat/karhu.jpg",
+    answers: ["Karhu", "Susi", "Ilves"],
+    correct: "Karhu"
+}
+
+];
+
+/* Päivän numero */
+const today = new Date();
+
+/* Vaihtuu joka päivä */
+const index =
+(today.getFullYear() * 1000 + today.getMonth() * 50 + today.getDate())
+% questions.length;
+
+const currentQuestion = questions[index];
+
+document.getElementById("question").textContent =
+currentQuestion.question;
+
+document.getElementById("taskImage").src =
+currentQuestion.image;
+
+const answersContainer =
+document.getElementById("answers");
+
+currentQuestion.answers.forEach(answer => {
+
+const button = document.createElement("button");
+
+button.textContent = answer;
+
+button.addEventListener("click", () => {
+
+const result =
+document.getElementById("result");
+
+if(answer === currentQuestion.correct){
+
+result.textContent = "✅ Oikein!";
+result.className = "result correct";
+
+} else {
+
+result.textContent =
+    "❌ Väärin! Oikea vastaus on: "
+    + currentQuestion.correct;
+
+    result.className = "result wrong";
+
+}
+
+});
+
+    answersContainer.appendChild(button);
+
+});
+
+</script>
 </body>
 </html>
