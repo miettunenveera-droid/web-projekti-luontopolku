@@ -20,6 +20,12 @@ header{
     align-items:center;
     padding: 0 25px;
 }
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
 .tekijat-btn {
     text-decoration: none;
     color: white;
@@ -39,6 +45,45 @@ header{
     color:white;
     font-size:22px;
     font-weight:400;
+}
+
+.menu {
+    position: relative;
+}
+
+.menu summary {
+    list-style: none;
+    cursor: pointer;
+    color: white;
+    font-size: 28px;
+    user-select: none;
+}
+
+.menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.dropdown {
+    position: absolute;
+    right: 0;
+    top: 40px;
+    background: white;
+    border-radius: 10px;
+    min-width: 170px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.2);
+    overflow: hidden;
+    z-index: 100;
+}
+
+.dropdown a {
+    display: block;
+    padding: 12px 16px;
+    color: #222;
+    text-decoration: none;
+}
+
+.dropdown a:hover {
+    background: #f2f2f2;
 }
 
 /* Sisältö */
@@ -104,6 +149,11 @@ h1{
     background:#ddd7e5;
 }
 
+.fish{
+    background: #aee5e7;
+}
+
+
 .card h2{
     font-size:18px;
     margin-bottom:8px;
@@ -133,7 +183,101 @@ h1{
     transition:.2s;
 }
 
+/* Päivän luontotehtävä */
+
+.daily-task {
+    max-width: 900px;
+    margin: 60px auto;
+    background: #d9e3cf;
+    border-radius: 20px;
+    padding: 25px;
+}
+
+.daily-task h2 {
+    color: #355435;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.task-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+.task-image {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.answers {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.answers button {
+    background: #eadcc9;
+    border: none;
+    border-radius: 20px;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    transition: 0.2s;
+}
+
+.answers button:hover {
+    background: #e0cfb8;
+    transform: translateY(-2px);
+}
+
+.hint {
+    text-align: center;
+    color: #355435;
+    font-weight: 600;
+    margin-top: 10px;
+}
 .arrow:hover{
     background:#6d8922;
     transform:scale(1.05);
 }
+
+.result {
+    margin-top: 20px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.correct {
+    color: green;
+}
+
+.wrong {
+    color: #c0392b;
+}
+
+@media (max-width: 768px) {
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .author-card {
+        width: 100%;
+        max-width: 320px;
+    }
+
+}
+

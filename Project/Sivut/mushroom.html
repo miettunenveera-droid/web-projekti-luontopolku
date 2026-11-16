@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍄 Syötävä vai myrkyllinen?</title>
+    <link rel="stylesheet" href="../Tyylit/mushroomstyle.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🍄 Sienitesti</div>
+
+    <nav>
+        <a href="index.html" class="takaisin-btn">
+            ⬅ Takaisin Luontopolulle
+        </a>
+    </nav>
+</header>
+
+<main>
+
+    <h1>🍄 Syötävä vai myrkyllinen?</h1>
+
+    <p class="intro">
+        Tunnistatko Suomen yleisimpiä sieniä?
+    </p>
+
+    <section class="game-card">
+
+        <img id="mushroomImage"
+             src=""
+             alt="Sieni"
+             class="mushroom-image">
+
+        <h2 id="mushroomName"></h2>
+
+        <div class="buttons">
+
+            <button id="edibleBtn" class="answer-btn">
+                ✅ Syötävä
+            </button>
+
+            <button id="poisonBtn" class="answer-btn">
+                ❌ Myrkyllinen
+            </button>
+
+        </div>
+
+        <p id="result" class="result"></p>
+
+        <button id="nextBtn" class="next-btn">
+            Seuraava sieni →
+        </button>
+
+    </section>
+
+</main>
+
+<script>
+
+const mushrooms = [
+
+{
+    name: "Herkkutatti",
+    image: "../Kuvat/herkkutatti.jpg",
+    edible: true
+},
+
+{
+    name: "Kantarelli",
+    image: "../Kuvat/kantarelli.jpg",
+    edible: true
+},
+
+{
+    name: "Suppilovahvero",
+    image: "../Kuvat/suppilovahvero.jpg",
+    edible: true
+},
+
+{
+    name: "Karvarousku",
+    image: "../Kuvat/karvarousku.jpg",
+    edible: true
+},
+
+{
+    name: "Punikkitatti",
+    image: "../Kuvat/punikkitatti.jpg",
+    edible: true
+},
+
+{
+    name: "Punakärpässieni",
+    image: "../Kuvat/punakärpässieni.jpg",
+    edible: false
+},
+
+{
+    name: "Valkokärpässieni",
+    image: "../Kuvat/valkokärpässieni.jpg",
+    edible: false
+},
+
+{
+    name: "Pantterikärpässieni",
+    image: "../Kuvat/pantterikärpässieni.jpg",
+    edible: false
+},
+
+{
+    name: "Suippumyrkkyseitikki",
+    image: "../Kuvat/suippumyrkkyseitikki.jpg",
+    edible: false
+},
+
+{
+    name: "Myrkkynääpikkä",
+    image: "../Kuvat/myrkkynaapikka.jpg",
+    edible: false
+}
+
+];
+
+let current;
+let answered = false;
+
+let mushroomDeck = [];
+
+function shuffleDeck() {
+
+    mushroomDeck = [...mushrooms];
+
+    for (let i = mushroomDeck.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [mushroomDeck[i], mushroomDeck[j]] =
+        [mushroomDeck[j], mushroomDeck[i]];
+    }
+}
+
+function nextMushroom() {
+
+    if (mushroomDeck.length === 0) {
+        shuffleDeck();
+    }
+
+    current = mushroomDeck.pop();
+
+    document.getElementById("mushroomImage").src =
+        current.image;
+
+    document.getElementById("mushroomName").textContent =
+        current.name;
+
+    document.getElementById("result").textContent = "";
+
+    answered = false;
+}
+
+function checkAnswer(answer) {
+
+    if (answered) return;
+
+    const result =
+        document.getElementById("result");
+
+    if (answer === current.edible) {
+
+        result.textContent =
+            "✅ Hienoa! " +
+            current.name +
+            (current.edible
+                ? " on syötävä sieni."
+                : " on myrkyllinen sieni.");
+
+        result.className = "result correct";
+
+    } else {
+
+        result.textContent =
+            "❌ Väärin! " +
+            current.name +
+            (current.edible
+                ? " on syötävä sieni."
+                : " on myrkyllinen sieni.");
+
+        result.className = "result wrong";
+    }
+
+    answered = true;
+}
+
+document
+    .getElementById("edibleBtn")
+    .addEventListener("click", () => checkAnswer(true));
+
+document
+    .getElementById("poisonBtn")
+    .addEventListener("click", () => checkAnswer(false));
+
+document
+    .getElementById("nextBtn")
+    .addEventListener("click", nextMushroom);
+
+shuffleDeck();
+nextMushroom();
+
+</script>
+</body>
+</html>
