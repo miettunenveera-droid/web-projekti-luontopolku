@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🫐 Marjamuistipeli</title>
+    <link rel="stylesheet" href="../Tyylit/berrymemorystyle.css">
+</head>
+<body>
+    
+    <header>
+        <div class="logo">🫐 Marjamuistipeli</div>
+
+        <nav>
+            <a href="./index.html" class="takaisin-btn">
+                ⬅ Takaisin Luontopolulle
+            </a>
+        </nav>
+    </header>
+
+    <main>
+
+        <h1>Suomalaiset marjat</h1>
+
+        <p class="intro">
+            Käännä kortteja ja etsi samaa marjaa esittävät kuvaparit.
+            Kun löydät parin, saat pisteitä ja kuulet marjan nimen!
+        </p>
+
+        <section class="game-info">
+
+            <div class="info-box">
+                ⭐ Pisteet:
+                <span id="score">0</span>
+            </div>
+
+            <div class="info-box">
+                🎯 Yritykset:
+                <span id="moves">0</span>
+            </div>
+
+            <div class="info-box">
+                🫐 Parit:
+                <span id="pairs">0</span>
+            </div>
+
+        </section>
+
+        <section id="game-board">
+            <!-- Korit luodaan JavaScriptillä-->
+        </section>
+
+        <div class="controls">
+            <button id="restartBtn">
+                🔄 Aloita alusta
+            </button>
+        </div>
+
+        <p id="message"></p>
+    </main>
+
+    <script src="../JavaScript/berrymemory.js"></script>
+
+</body>
+
+</html>
