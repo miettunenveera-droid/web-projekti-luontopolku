@@ -1,11 +1,8 @@
-# Suomen Luontopeli
+# Luontopolku
 
 ## Projektin kuvaus
-
-Suomen Luontopeli on lapsille suunnattu oppimispelisivusto. Projektin tarkoituksena on yhdistää oppiminen ja pelaaminen tarjoamalla käyttäjälle tietoa Suomen luonnosta. 
-
-Sivusto sisältää useita luontoon liittyviä pelejä, joiden aiheita ovat esimerkiksi marjat, kalat, eläimet ja muu suomalainen luonto.Pelit tarjoavat käyttäjälle mahdollisuuden tutustua SUomen luonnon aiheisiin vuorovaikutteisella ja helposti lähestyttävällä tavalla
-
+ 
+Luontopolku on lapsille suunnattu oppimispelisivusto, jonka tavoitteena on opettaa käyttäjille Suomen luonnosta pelien ja erilaisten tehtävien avulla. Sivusto sisältää useita Suomen luontoon liittyviä pelejä, joiden aiheita ovat esimerkiksi marjat, kalat, eläimet ja muu suomalainen luonto. Pelit tarjoavat käyttäjälle mahdollisuuden tutustua Suomen luonnon aiheisiin vuorovaikutteisella, opettavaisella ja helposti lähestyttävällä tavalla.
 
 ---
 
