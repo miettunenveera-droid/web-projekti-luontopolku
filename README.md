@@ -4,7 +4,7 @@
 
 Suomen Luontopeli on lapsille suunnattu oppimispelisivusto. Projektin tarkoituksena on yhdistää oppiminen ja pelaaminen tarjoamalla käyttäjälle tietoa Suomen luonnosta. 
 
-Sivusto sisältää useita luontoon liittyviä pelejä, joiden aiheita ovat esimerkiksi marjat, kalat, eläimet ja muu suomalainen luonto. Pelien tarkoituksena on yhdistää oppiminen ja pelaaminen helposti lähestyttävällä tavalla
+Sivusto sisältää useita luontoon liittyviä pelejä, joiden aiheita ovat esimerkiksi marjat, kalat, eläimet ja muu suomalainen luonto.Pelit tarjoavat käyttäjälle mahdollisuuden tutustua SUomen luonnon aiheisiin vuorovaikutteisella ja helposti lähestyttävällä tavalla
 
 
 ---
@@ -23,9 +23,8 @@ Sivusto sisältää useita luontoon liittyviä pelejä, joiden aiheita ovat esim
 
 
 
-```markdown
-documents/ui-suunnitelma.png
-```
+
+![Etusivu](Documents/etusivureadme.png)
 
 ---
 
@@ -49,7 +48,7 @@ documents/ui-suunnitelma.png
 - GitLab
 - Visual Studio Code
 
-Tarvittaessa projektin edetessä:
+Mahdollisesti myöhemmin:
 
 - Bootstrap
 
