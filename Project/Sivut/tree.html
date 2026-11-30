@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍂 Puunlehtien pudotuspeli</title>
+    <link rel="stylesheet" href="../Tyylit/tree.css">
+    <script src="../JavaScript/tree.js"></script>
+</head>
+<body>
+    
+    <header>
+        <div class="logo">🍂 Puiden lehtien pudotuspeli</div>
+
+        <nav>
+            <a href="./index.html" class="takaisin-btn">
+                ⬅ Takaisin Luontopolulle
+            </a>
+        </nav>
+    </header>
+
+    <main>
+
+    <section class="game-info">
+            <div class="info-box">🍃 Oikein: <span id="correct">0</span></div>
+        </section>
+
+        <!-- Pelialue: lehdet putoavat ylhäältä alas -->
+        <section id="game-area">
+            <div id="leaf-zone"></div>      <!-- lehdet luodaan JS:llä -->
+            <div id="tree-zone"></div>      <!-- puut luodaan JS:llä -->
+        </section>
+
+        <div class="controls">
+            <button id="startBtn">▶ Aloita peli</button>
+            <button id="restartBtn">🔄 Aloita alusta</button>
+        </div>
+
+    </main>
+</body>
+
+</html>

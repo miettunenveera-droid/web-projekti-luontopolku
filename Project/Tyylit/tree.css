@@ -1,0 +1,143 @@
+/* Yleiset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f3ed;
+    color: #111;
+}
+
+/*YLÄ-BANNERI ÄLÄ KOSKE*/
+
+header {
+    background: #5b7430;
+    height: 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px;
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.takaisin-btn {
+    text-decoration: none;
+    color: white;
+    border: 2px solid white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: 0.2s;
+}
+
+
+.takaisin-btn:hover {
+    background: white;
+    color: #5b7430;
+}
+
+
+
+
+/* Sisältö */
+
+main {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+h1 {
+    margin-bottom: 15px;
+}
+
+.intro {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* Pistealue */
+
+.game-info {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.info-box {
+    background: #d9e3cf;
+    padding: 12px 20px;
+    border-radius: 15px;
+    font-weight: bold;
+    min-width: 140px;
+}
+
+/* Pelilauta */
+
+#game-board {
+    max-width: 900px;
+    margin: 0 auto 30px;
+
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+}
+
+
+
+
+/* Kontrollit */
+
+.controls {
+    margin-bottom: 20px;
+}
+
+#restartBtn, #startBtn {
+    background: #7f9b2b;
+    color: white;
+
+    border: none;
+    border-radius: 20px;
+
+    padding: 12px 24px;
+
+    cursor: pointer;
+    font-size: 16px;
+
+    transition: 0.2s;
+}
+
+#restartBtn:hover {
+    background: #6e8927;
+}
+
+/* Viestit */
+
+#message {
+    font-size: 20px;
+    font-weight: bold;
+    min-height: 30px;
+}
+
+/* Mobiili */
+
+@media (max-width: 768px) {
+    
+    #game-board {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .info-box {
+        width: 90%;
+        max-width: 250px;
+    }
+}
