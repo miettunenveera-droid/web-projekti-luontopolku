@@ -51,3 +51,22 @@ h1 {
     font-size: 18px;
     margin-bottom: 30px;
 }
+
+.animal-image {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+}
+
+.food-item img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+
+.food-options {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
