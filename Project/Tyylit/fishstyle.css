@@ -1,0 +1,77 @@
+/* =========================
+   YLEISET ASETUKSET
+   ========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f5f3ed;
+    color:#111;
+}
+
+/* =========================
+   YLÄPALKKI (HEADER)
+   Sisältää pelin nimen
+   ja takaisin-painikkeen
+   ========================= */
+
+header{
+    background:#5b7430;
+    height:64px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 25px;
+}
+
+/* Pelin nimi vasemmassa reunassa */
+
+.logo{
+    color:white;
+    font-size:22px;
+}
+
+/* Takaisin-painike oikeassa reunassa */
+
+.takaisin-btn{
+    text-decoration:none;
+    color:white;
+    border:2px solid white;
+    padding:8px 16px;
+    border-radius:20px;
+    transition:0.2s;
+}
+
+/* Hover-efekti painikkeelle */
+
+.takaisin-btn:hover{
+    background:white;
+    color:#5b7430;
+}
+
+/* =========================
+   PÄÄSISÄLTÖ
+   ========================= */
+
+main{
+    text-align:center;
+    padding-top:40px;
+}
+
+/* Sivun pääotsikko */
+
+h1{
+    margin-bottom:15px;
+}
+
+/* Kuvausteksti otsikon alla */
+
+.intro{
+    font-size:18px;
+    margin-bottom:30px;
+}

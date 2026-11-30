@@ -126,6 +126,23 @@ h1{
     background:#6e8927;
 }
 
+.game-info {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.info-box {
+    display: inline-block;
+    background: #d9e3cf;
+    padding: 12px 20px;
+    border-radius: 15px;
+    font-weight: bold;
+    min-width: 140px;
+}
+
 @media (max-width:768px){
 
     .game-card{
@@ -142,4 +159,9 @@ h1{
         height:auto;
     }
 
+    .hint {
+    font-size: 0.9rem;
+    color: #555;
+    margin-top: 10px;
+}
 }
