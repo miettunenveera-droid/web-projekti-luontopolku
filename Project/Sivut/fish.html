@@ -1,55 +1,151 @@
 <!DOCTYPE html>
+
 <html lang="fi">
 
 <head>
-    
+
     <meta charset="UTF-8">
 
     <!-- Responsiivisuus mobiililaitteille -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    
     <title>Kalastuspeli</title>
 
-    
-    <link rel="stylesheet" href="../Tyylit/fishstyle.css">
+    <link rel="stylesheet"
+          href="../Tyylit/fishstyle.css">
+
 </head>
 
 <body>
 
     <!-- =========================
          YLÄPALKKI
-         Sisältää pelin nimen ja
-         paluupainikkeen etusivulle
-         ========================= -->
+    ========================= -->
+
     <header>
 
-        <!-- Pelin nimi -->
-        <div class="logo">🐟 Kalastuspeli</div>
+        <div class="logo">
+            🐟 Kalastuspeli
+        </div>
 
-        <!-- Takaisin etusivulle -->
-        <a href="index.html" class="takaisin-btn">
+        <a href="index.html"
+           class="takaisin-btn">
+
             ← Takaisin Luontopolulle
+
         </a>
 
     </header>
 
     <!-- =========================
          PÄÄSISÄLTÖ
-         Tähän tulee kalapeli
-         ========================= -->
+    ========================= -->
+
     <main>
 
-        <!-- Sivun otsikko -->
-        <h1>Tervetuloa kalastamaan!</h1>
+        <!-- =====================
+             TILASTOT
+        ====================== -->
 
-        <!-- Lyhyt esittelyteksti -->
-        <p class="intro">
-            Tähän tulee kalojen tunnistuspeli.
-        </p>
+        <section class="stats">
+
+            <div class="stat-box">
+                ⭐ Pisteet:
+                <span id="pisteet">0</span>
+            </div>
+
+            <div class="stat-box">
+                🎣 Kalasaalis:
+                <span id="kalasaalis">0</span>
+            </div>
+
+            <div class="stat-box">
+                🎯 Yritykset:
+                <span id="yritykset">0</span>
+            </div>
+
+        </section>
+
+        <!-- =====================
+             PELIALUE
+        ====================== -->
+
+        <section class="game-area">
+
+            <!-- ALOITUSNÄKYMÄ -->
+
+            <div id="aloitus">
+
+                <h1>Tervetuloa kalastamaan!</h1>
+
+                <p class="intro">
+
+                    Kalasta kala, tunnista laji ja kerää
+                    mahdollisimman suuri kalasaalis.
+
+                    Jokainen oikein tunnistettu kala kasvattaa kalasaalistasi ja tuo sinulle pisteitä.
+
+                </p>
+
+                <button class="start-btn" id="start-btn">
+
+                    🎣 Aloita onkiminen
+
+                </button>
+
+            </div>
+
+            <!-- TÄRPPI -->
+
+            <div id="tarppi">
+
+                <h2>
+
+                    🎣 Odotetaan tärppiä...
+
+                </h2>
+
+            </div>
+
+            <!-- PELINÄKYMÄ -->
+
+            <div id="peli">
+
+                <img
+                    src="../Kuvat/Kalat/Ahven.jpg"
+                    alt="Kalan kuva"
+                    id="kala-kuva">
+
+                <h2>
+
+                    Mikä kala kuvassa on?
+
+                </h2>
+
+                <div class="vaihtoehdot">
+
+                    <button class="vaihtoehto-btn">
+                        Vaihtoehto 1
+                    </button>
+
+                    <button class="vaihtoehto-btn">
+                        Vaihtoehto 2
+                    </button>
+
+                    <button class="vaihtoehto-btn">
+                        Vaihtoehto 3
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
 
     </main>
 
+<script src="../JavaScript/fishgame.js"></script>  
 </body>
 
 </html>
