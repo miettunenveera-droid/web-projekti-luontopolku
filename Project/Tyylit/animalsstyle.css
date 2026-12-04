@@ -1,4 +1,6 @@
-* {
+/*Yleiset*/
+
+*{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -9,6 +11,7 @@ body {
     background: #f5f3ed;
     color: #111;
 }
+/*Header*/
 
 header{
     background:#5b7430;
@@ -36,7 +39,10 @@ header{
 .takaisin-btn:hover{
     background:white;
     color:#5b7430;
+
 }
+
+/*Sisältö*/
 
 main {
     text-align: center;
@@ -47,10 +53,13 @@ h1 {
     margin-bottom: 15px;
 }
 
-.intro {
+.info {
     font-size: 18px;
     margin-bottom: 30px;
 }
+
+
+/*Kuvat*/
 
 .animal-image {
     width: 200px;
@@ -58,15 +67,34 @@ h1 {
     object-fit: contain;
 }
 
+.food-options {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.food-item {
+    width: 170px;
+    min-height: 210px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background-color: white;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.food-item p {
+    font-size: 17px;
+    font-weight: bold;
+}
+
 .food-item img {
     width: 150px;
     height: 150px;
     object-fit: contain;
-}
-
-.food-options {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    flex-wrap: wrap;
 }
