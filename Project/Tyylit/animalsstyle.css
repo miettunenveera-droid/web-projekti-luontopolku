@@ -86,6 +86,10 @@ h1 {
     background-color: white;
     border-radius: 12px;
     padding: 10px;
+    border: 3px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit; 
 }
 
 .food-item p {
@@ -97,4 +101,9 @@ h1 {
     width: 150px;
     height: 150px;
     object-fit: contain;
+}
+
+.food-item.selected {
+    border-color: #5b7430;
+    background-color: #e8eedc;
 }
