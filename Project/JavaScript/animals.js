@@ -12,3 +12,25 @@ foodItems.forEach(function(food) {
     });
 
 });
+
+// * Vastausten tarkistus
+
+const checkButton = document.querySelector("#check-answers");
+const feedback = document.querySelector("#feedback");
+
+checkButton.addEventListener("click", function() {
+
+    const selectedFoods = document.querySelectorAll(".food-item.selected");
+    const correctFoods = document.querySelectorAll(".food-item.correct");
+
+    if (
+        selectedFoods.length === correctFoods.length &&
+        [...selectedFoods].every(function(food) {
+            return food.classList.contains("correct");
+        })
+    ) {
+        feedback.textContent = "Hienosti tehty! Kaikki vastaukset oikein! 🎉";
+    } else {
+        feedback.textContent = "Yritä vielä! Löydätkö oikeat ruoat? 😊";
+    }
+});

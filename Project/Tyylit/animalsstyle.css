@@ -107,3 +107,28 @@ h1 {
     border-color: #5b7430;
     background-color: #e8eedc;
 }
+
+/*Pisteet*/
+#check-answers {
+    background-color: #5b7430;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 30px;
+    margin-top: 30px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#check-answers:hover {
+    background-color: #455a24;
+    transform: scale(1.05);
+}
+
+#feedback {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 20px;
+}
