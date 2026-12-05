@@ -3,40 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🍂 Puunlehtien pudotuspeli</title>
+    <title>🍃 Puunlehtien lajittelupeli</title>
     <link rel="stylesheet" href="../Tyylit/tree.css">
-    <script src="../JavaScript/tree.js"></script>
+    <script src="../JavaScript/tree.js" defer></script>
 </head>
 <body>
     
     <header>
-        <div class="logo">🍂 Puiden lehtien pudotuspeli</div>
+        <div class="logo">🍃 Puiden lehtien lajittelupeli</div>
 
         <nav>
-            <a href="./index.html" class="takaisin-btn">
-                ⬅ Takaisin Luontopolulle
+            <a href="./index.html" class="takaisin-btn" aria-label="Takaisin Luontopolulle">
+                <span class="takaisin-nuoli">⬅</span>
+                <span class="takaisin-teksti">Takaisin Luontopolulle</span>
             </a>
         </nav>
     </header>
 
     <main>
 
-    <section class="game-info">
+        <section class="game-info">
             <div class="info-box">🍃 Oikein: <span id="correct">0</span></div>
+            <div class="info-box">🔁 Kierros: <span id="round">0 / 20</span></div>
+            <button id="restartBtn" hidden>🔄 Aloita alusta</button>
+
         </section>
 
-        <!-- Pelialue: lehdet putoavat ylhäältä alas -->
+        
         <section id="game-area">
-            <div id="leaf-zone"></div>      <!-- lehdet luodaan JS:llä -->
-            <div id="tree-zone"></div>      <!-- puut luodaan JS:llä -->
+            
+            <div id="leafZone">
+                <!-- Aloitusnäkymä -->
+                <div id="startScreen">
+                    <h2>Tervetuloa lehtien lajittelupeliin!</h2>
+                    <button id="startBtn">▶ Aloita peli</button>
+                </div>
+                <!-- Loppunäkymä -->
+                <div id="endScreen" hidden>
+                    <h2>Peli päättyi!</h2>
+                    <p>Oikein menneitä lehtiä: <span id="finalScore">0</span> / 20</p>
+                    <a href="./index.html" class="takaisin-btn">
+                        ⬅ Takaisin Luontopolulle
+                    </a>
+                    <button id="restartBtnEnd">🔄 Aloita alusta</button>
+                </div>
+            </div>
+            <div id="treeZone"></div>
         </section>
-
-        <div class="controls">
-            <button id="startBtn">▶ Aloita peli</button>
-            <button id="restartBtn">🔄 Aloita alusta</button>
-        </div>
+            <div id="message"></div>
 
     </main>
 </body>
-
 </html>
