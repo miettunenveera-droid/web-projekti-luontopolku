@@ -17,6 +17,7 @@ foodItems.forEach(function(food) {
 
 const checkButton = document.querySelector("#check-answers");
 const feedback = document.querySelector("#feedback");
+const nextButton = document.querySelector("#next-animal");
 
 checkButton.addEventListener("click", function() {
 
@@ -30,7 +31,19 @@ checkButton.addEventListener("click", function() {
         })
     ) {
         feedback.textContent = "Hienosti tehty! Kaikki vastaukset oikein! 🎉";
+        nextButton.hidden = false;
     } else {
-        feedback.textContent = "Yritä vielä! Löydätkö oikeat ruoat? 😊";
+    feedback.textContent = "Yritä vielä! Löydätkö oikeat ruoat? 😊";
+    nextButton.hidden = true;
+
+    setTimeout(function() {
+        selectedFoods.forEach(function(food) {
+            food.classList.remove("selected");
+        });
+
+        feedback.textContent = "";
+    }, 3000);
+
     }
+
 });
