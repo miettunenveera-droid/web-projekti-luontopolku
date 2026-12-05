@@ -62,9 +62,16 @@ h1 {
 /*Kuvat*/
 
 .animal-image {
+    display: block;
     width: 200px;
-    height: 200px;
-    object-fit: contain;
+    height: 145px;
+    object-fit: cover;
+    margin: 5px auto 0;
+    border-radius: 10px;
+}
+
+.animal {
+    margin-bottom: 45px;
 }
 
 .food-options {
@@ -83,13 +90,11 @@ h1 {
     justify-content: center;
     align-items: center;
     gap: 8px;
-    background-color: white;
-    border-radius: 12px;
+    background-color: #edf1e4;
+    border: 2px solid #dce5cc;
+    border-radius: 14px;
     padding: 10px;
-    border: 3px solid transparent;
     cursor: pointer;
-    font-family: inherit;
-    color: inherit; 
 }
 
 .food-item p {
@@ -99,8 +104,9 @@ h1 {
 
 .food-item img {
     width: 150px;
-    height: 150px;
-    object-fit: contain;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 8px;
 }
 
 .food-item.selected {
@@ -120,6 +126,8 @@ h1 {
     margin-top: 30px;
     cursor: pointer;
     transition: 0.2s;
+    display: block;
+    margin: 30px auto 0;
 }
 
 #check-answers:hover {
@@ -131,4 +139,26 @@ h1 {
     font-size: 18px;
     font-weight: bold;
     margin-top: 20px;
+}
+
+#feedback {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Pienemmät näytöt */
+
+@media (max-width: 600px) {
+    .food-options {
+        gap: 12px;
+    }
+
+    .food-item {
+        width: 140px;
+    }
+
+    .food-item img {
+        width: 120px;
+        height: 120px;
+    }
 }
