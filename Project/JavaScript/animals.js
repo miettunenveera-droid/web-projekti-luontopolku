@@ -1,4 +1,16 @@
 // *Haetaan kaikki ruokakortit
+const animals = [
+    {
+        name: "🐿️ Orava",
+        image: "../Kuvat/Orava.jpg",
+        alt :"Orava"
+    },
+    {
+        name: "🐻 Karhu",
+        image: "../Kuvat/Eläimet/luontopolkupeli-kuvat/karhukuva.jpg",
+        alt : "Karhu"
+    }
+];
 const foodItems = document.querySelectorAll(".food-item");
 
 // Lisätään jokaiselle ruokakortille klikkaustoiminto
@@ -45,5 +57,28 @@ checkButton.addEventListener("click", function() {
     }, 3000);
 
     }
+
+});
+
+// * Eläimen vaihtaminen
+
+let currentAnimal = 0;
+
+nextButton.addEventListener("click", function() {
+
+    currentAnimal++;
+
+    document.querySelector("#animal-name").textContent = animals[currentAnimal].name;
+
+    document.querySelector("#animal-image").src = animals[currentAnimal].image;
+
+    document.querySelector("#animal-image").alt = animals[currentAnimal].alt;
+
+    nextButton.hidden = true;
+    feedback.textContent = "";
+
+    foodItems.forEach(function(food) {
+        food.classList.remove("selected");
+    });
 
 });
