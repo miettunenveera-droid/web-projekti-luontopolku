@@ -94,6 +94,22 @@ header{
     margin-bottom: 10px;
 }
 
+.lähteet-btn {
+    background:#5b7430;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 12px 24px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.2s;
+    display: block;
+    margin: 0 auto;
+    margin-top: 15px;
+
+}
+
+
 @media (max-width: 768px) {
 
     h1 {
