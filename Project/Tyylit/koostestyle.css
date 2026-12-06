@@ -1,0 +1,99 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background:#f5f3ed;
+    color:#111;
+}
+
+/* Yläpalkki */
+
+header{
+    background:#5b7430;
+    height:64px;
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    padding: 0 25px;
+}
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.takaisin-btn{
+    text-decoration:none;
+    color:white;
+    border:2px solid white;
+    padding:8px 16px;
+    border-radius:20px;
+    transition:0.2s;
+}
+
+.takaisin-btn:hover{
+    background:white;
+    color:#5b7430;
+}
+
+
+.logo{
+    color:white;
+    font-size:22px;
+    font-weight:400;
+}
+
+.menu {
+    position: relative;
+}
+
+.menu summary {
+    list-style: none;
+    cursor: pointer;
+    color: white;
+    font-size: 28px;
+    user-select: none;
+}
+
+.menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.dropdown {
+    position: absolute;
+    right: 0;
+    top: 40px;
+    background: white;
+    border-radius: 10px;
+    min-width: 170px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.2);
+    overflow: hidden;
+    z-index: 100;
+}
+
+.dropdown a {
+    display: block;
+    padding: 12px 16px;
+    color: #222;
+    text-decoration: none;
+}
+
+.dropdown a:hover {
+    background: #f2f2f2;
+}
+
+@media (max-width: 768px) {
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .author-card {
+        width: 100%;
+        max-width: 320px;
+    }
+
+}
