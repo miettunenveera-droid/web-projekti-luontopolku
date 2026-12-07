@@ -73,7 +73,7 @@ const kalat = [
     }
 
 ];
-
+let jaljellaOlevatKalat = [];
 let nykyinenKala;
 
 const startBtn = document.getElementById("start-btn");
@@ -111,6 +111,8 @@ startBtn.addEventListener("click", aloitaKalastus);
 
 function aloitaKalastus() {
 
+    alustaKalat();
+
     aloitus.style.display = "none";
 
     tarppi.style.display = "block";
@@ -132,8 +134,19 @@ function naytaEnsimmainenKala() {
 
     tulos.innerHTML= "";
 
-    nykyinenKala = 
-        kalat[Math.floor(Math.random()*kalat.length)];
+    let satunnainenIndeksi =
+    Math.floor(
+        Math.random() *
+        jaljellaOlevatKalat.length
+    );
+
+nykyinenKala =
+    jaljellaOlevatKalat[satunnainenIndeksi];
+
+jaljellaOlevatKalat.splice(
+    satunnainenIndeksi,
+    1
+);
 
     kuva.src=nykyinenKala.kuva;
 
@@ -278,3 +291,9 @@ function sekoitaTaulukko(taulukko) {
 
     return taulukko;
 }
+
+function alustaKalat() {
+
+    jaljellaOlevatKalat = [...kalat];
+}
+
