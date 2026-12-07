@@ -2,7 +2,7 @@
 const animals = [
     {
         name: "🐿️ Orava",
-        image: "../Kuvat/Orava.jpg",
+        image: "../Kuvat/Elaimet/Orava.jpg",
         alt :"Orava",
         foods: [
             { name: "Käpy", image: "käpy.jpg", correct: true },
@@ -24,9 +24,66 @@ const animals = [
             { name: "Käpy", image: "käpy.jpg", correct: false }
         ]
     }
+     ,
+    {
+        name: "🐾 Ahma",
+        image: "../Kuvat/Eläimet/luontopolkupeli-kuvat/ahmakuva.jpg",
+        alt: "Ahma",
+        foods: [
+            { name: "Käpy", image: "käpy.jpg", correct: false },
+            { name: "Jänis", image: "jäniskuva.jpg", correct: true },
+            { name: "Hiiri", image: "hiiri.jpg", correct: true },
+            { name: "Riekko", image: "riekko.jpg", correct: true },
+            { name: "Mustikka", image: "mustikka.jpg", correct: true }
+            
+        ]
+    }
+    ,
+    {
+        name: "🦊 Kettu",
+        image: "../Kuvat/Eläimet/luontopolkupeli-kuvat/kettukuva.jpg",
+        alt: "Kettu",
+        foods: [
+            { name: "Hiiri", image: "hiiri.jpg", correct: true },
+            { name: "Jänis", image: "jäniskuva.jpg", correct: true },
+            { name: "Mustikka", image: "mustikka.jpg", correct: true },
+            { name: "Linnunmunat", image: "linnunmunat.jpg", correct: true },
+            { name: "Käpy", image: "käpy.jpg", correct: false }
+        ]
+    }
+       ,
+    {
+        name: " 🐱 Ilves",
+        image: "../Kuvat/Eläimet/luontopolkupeli-kuvat/ilveskuva.jpg",
+        alt: "Ilves",
+        foods: [
+            { name: "Hiiri", image: "hiiri.jpg", correct: true },
+            { name: "Riekko", image: "riekko.jpg", correct: true },
+            { name: "Poro", image: "peura.jpg", correct: true },
+            { name: "Puolukka", image: "puolukka.jpg", correct: false },
+            { name: "Jänis", image: "jäniskuva.jpg", correct: true }
+        ]
+    }
+     ,
+    {
+        name: "🫎 Hirvi",
+        image: "../Kuvat/Eläimet/luontopolkupeli-kuvat/hirvikuva.jpg",
+        alt: "Hirvi",
+        foods: [
+            { name: "Koivun lehdet", image: "puidenlehdet.jpg", correct: true },
+            { name: "Männyn oksat", image: "mäntyoksat.jpg", correct: true },
+            { name: "Mustikka", image: "mustikka.jpg", correct: true },
+            { name: "Kastemato", image: "kastemato.jpg", correct: false },
+            { name: "Linnunmunat", image: "linnunmunat.jpg", correct: false }
+        ]
+    }
+
 ];
-const foodOptions = document.querySelector("#food-options");
 const foodImageFolder = "../Kuvat/Eläimet/luontopolkupeli-kuvat/";
+
+
+const foodOptions = document.querySelector("#food-options");
+
 
 let currentAnimal = 0;
 
