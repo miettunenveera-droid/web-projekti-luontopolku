@@ -47,7 +47,7 @@ header {
 
 main {
     text-align: center;
-    padding: 30px 20px;
+    padding: clamp(10px, 3vw, 30px) 20px;
 }
 
 h1 {
@@ -55,8 +55,8 @@ h1 {
 }
 
 .intro {
-    font-size: 18px;
-    margin-bottom: 30px;
+    font-size: clamp(15px, 2vw, 18px);
+    margin-bottom: clamp(10px, 3vw, 30px);
 }
 
 /* Pistealue */
@@ -71,7 +71,7 @@ h1 {
 
 .info-box {
     background: #d9e3cf;
-    padding: 12px 20px;
+    padding: clamp(6px, 1vw, 12px) 20px;
     border-radius: 15px;
     font-weight: bold;
     min-width: 140px;
@@ -160,7 +160,7 @@ h1 {
 @media (max-width: 768px) {
     
     #game-board {
-        grid-template-columns: repeat(2,1fr);
+        grid-template-columns: repeat(4,1fr);
     }
 
     .info-box {
