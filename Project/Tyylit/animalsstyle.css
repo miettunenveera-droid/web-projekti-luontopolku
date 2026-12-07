@@ -63,8 +63,8 @@ h1 {
 
 .animal-image {
     display: block;
-    width: 200px;
-    height: 145px;
+    width: 250px;
+    height: 250px;
     object-fit: cover;
     margin: 5px auto 0;
     border-radius: 10px;
@@ -179,4 +179,19 @@ h1 {
 #next-animal:hover {
     background-color: white;
     color: #5b7430;
+}
+/* pisteet näkyviin */
+.game-info {
+    display: flex;
+    justify-content: flex-start;
+    gap: 15px;
+    margin: 20px 0 20px 25px;
+}
+
+.info-box {
+    background: #d9e3cf;
+    padding: 12px 20px;
+    border-radius: 15px;
+    font-weight: bold;
+    min-width: 140px;
 }
