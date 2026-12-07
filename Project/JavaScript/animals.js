@@ -3,27 +3,63 @@ const animals = [
     {
         name: "🐿️ Orava",
         image: "../Kuvat/Orava.jpg",
-        alt :"Orava"
+        alt :"Orava",
+        foods: [
+            { name: "Käpy", image: "käpy.jpg", correct: true },
+            { name: "Koivun lehdet", image: "puidenlehdet.jpg", correct: false },
+            { name: "Mustikka", image: "mustikka.jpg", correct: true },
+            { name: "Kastemato", image: "kastemato.jpg", correct: false },
+            { name: "Linnunmunat", image: "linnunmunat.jpg", correct: false }
+        ]
     },
     {
         name: "🐻 Karhu",
         image: "../Kuvat/Eläimet/luontopolkupeli-kuvat/karhukuva.jpg",
-        alt : "Karhu"
+        alt : "Karhu",
+          foods: [
+            { name: "Mustikka", image: "mustikka.jpg", correct: true },
+            { name: "Puolukka", image: "puolukka.jpg", correct: true },
+            { name: "Linnunmunat", image: "linnunmunat.jpg", correct: true },
+            { name: "Hiiri", image: "hiiri.jpg", correct: true },
+            { name: "Käpy", image: "käpy.jpg", correct: false }
+        ]
     }
 ];
-const foodItems = document.querySelectorAll(".food-item");
+const foodOptions = document.querySelector("#food-options");
+const foodImageFolder = "../Kuvat/Eläimet/luontopolkupeli-kuvat/";
 
 // Lisätään jokaiselle ruokakortille klikkaustoiminto
-foodItems.forEach(function(food) {
+function showFoods() {
 
-    food.addEventListener("click", function() {
+    foodOptions.innerHTML = "";
 
-      
-        food.classList.toggle("selected");
+    animals[currentAnimal].foods.forEach(function(food) {
+
+        const foodItem = document.createElement("div");
+        foodItem.classList.add("food-item");
+
+        if (food.correct) {
+            foodItem.classList.add("correct");
+        }
+
+        const image = document.createElement("img");
+        image.src = foodImageFolder + food.image;
+        image.alt = food.name;
+
+        const name = document.createElement("p");
+        name.textContent = food.name;
+
+        foodItem.appendChild(image);
+        foodItem.appendChild(name);
+
+        foodItem.addEventListener("click", function() {
+            foodItem.classList.toggle("selected");
+        });
+
+        foodOptions.appendChild(foodItem);
 
     });
-
-});
+}
 
 // * Vastausten tarkistus
 
