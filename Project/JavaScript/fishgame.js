@@ -92,6 +92,15 @@ const tulos = document.getElementById("tulos");
 
 const jatkaBtn = document.getElementById("jatka-btn");
 
+const loppu =
+document.getElementById("loppu");
+
+const lopputulos =
+document.getElementById("lopputulos");
+
+const uudestaanBtn =
+document.getElementById("uudestaan-btn");
+
 const pisteetKentta= 
 document.getElementById("pisteet");
 
@@ -262,6 +271,13 @@ jatkaBtn.addEventListener("click", jatkaOnkimista);
 
 function jatkaOnkimista() {
 
+    if (jaljellaOlevatKalat.length === 0) {
+
+    naytaLoppu();
+
+    return;
+    }
+
     jatkaBtn.style.display = "none";
 
     peli.style.display = "none";
@@ -297,3 +313,26 @@ function alustaKalat() {
     jaljellaOlevatKalat = [...kalat];
 }
 
+function naytaLoppu() {
+
+    peli.style.display = "none";
+
+    loppu.style.display = "block";
+
+    lopputulos.innerHTML = `
+        Kalasaalis: ${kalasaalis}<br><br>
+
+        Pisteet: ${pisteet}<br><br>
+
+        Yritykset: ${yritykset}
+    `;
+}
+
+uudestaanBtn.addEventListener(      //Uusi peli
+    "click",
+    function () {
+
+        location.reload();
+
+    }
+);

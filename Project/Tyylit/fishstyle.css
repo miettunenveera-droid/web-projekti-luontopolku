@@ -261,3 +261,8 @@ h1{
 
     padding: 15px 30px;
 }
+
+#loppu {
+
+    display: none;
+}
