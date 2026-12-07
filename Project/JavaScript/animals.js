@@ -28,6 +28,10 @@ const animals = [
 const foodOptions = document.querySelector("#food-options");
 const foodImageFolder = "../Kuvat/Eläimet/luontopolkupeli-kuvat/";
 
+let currentAnimal = 0;
+
+
+
 // Lisätään jokaiselle ruokakortille klikkaustoiminto
 function showFoods() {
 
@@ -59,7 +63,11 @@ function showFoods() {
         foodOptions.appendChild(foodItem);
 
     });
+
 }
+//*Ensimmäisen eläimen ruoka*//
+showFoods();
+
 
 // * Vastausten tarkistus
 
@@ -95,10 +103,7 @@ checkButton.addEventListener("click", function() {
     }
 
 });
-
-// * Eläimen vaihtaminen
-
-let currentAnimal = 0;
+/*Eläinten vaihtaminen*/
 
 nextButton.addEventListener("click", function() {
 
@@ -113,8 +118,6 @@ nextButton.addEventListener("click", function() {
     nextButton.hidden = true;
     feedback.textContent = "";
 
-    foodItems.forEach(function(food) {
-        food.classList.remove("selected");
-    });
-
+    showFoods();
+    
 });
