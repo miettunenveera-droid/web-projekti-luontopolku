@@ -1,0 +1,182 @@
+/*Yleiset*/
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f3ed;
+    color: #111;
+}
+/*Header*/
+
+header{
+    background:#5b7430;
+    height:64px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 25px;
+}
+
+.logo{
+    color:white;
+    font-size:22px;
+}
+
+.takaisin-btn{
+    text-decoration:none;
+    color:white;
+    border:2px solid white;
+    padding:8px 16px;
+    border-radius:20px;
+    transition:0.2s;
+}
+
+.takaisin-btn:hover{
+    background:white;
+    color:#5b7430;
+
+}
+
+/*Sisältö*/
+
+main {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+h1 {
+    margin-bottom: 15px;
+}
+
+.info {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+
+/*Kuvat*/
+
+.animal-image {
+    display: block;
+    width: 200px;
+    height: 145px;
+    object-fit: cover;
+    margin: 5px auto 0;
+    border-radius: 10px;
+}
+
+.animal {
+    margin-bottom: 45px;
+}
+
+.food-options {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.food-item {
+    width: 170px;
+    min-height: 210px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background-color: #edf1e4;
+    border: 2px solid #dce5cc;
+    border-radius: 14px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.food-item p {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.food-item img {
+    width: 150px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.food-item.selected {
+    border-color: #5b7430;
+    background-color: #e8eedc;
+}
+
+/*Pisteet*/
+#check-answers {
+    background-color: #5b7430;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 30px;
+    margin-top: 30px;
+    cursor: pointer;
+    transition: 0.2s;
+    display: block;
+    margin: 30px auto 0;
+}
+
+#check-answers:hover {
+    background-color: #455a24;
+    transform: scale(1.05);
+}
+
+#feedback {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+#feedback {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Pienemmät näytöt */
+
+@media (max-width: 600px) {
+    .food-options {
+        gap: 12px;
+    }
+
+    .food-item {
+        width: 140px;
+    }
+
+    .food-item img {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/*Vaihtuvat eläimet*/
+#next-animal {
+    background-color: #5b7430;
+    color: white;
+    border: 2px solid #5b7430;
+    padding: 10px 22px;
+    border-radius: 20px;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.2s;
+}
+
+#next-animal:hover {
+    background-color: white;
+    color: #5b7430;
+}
