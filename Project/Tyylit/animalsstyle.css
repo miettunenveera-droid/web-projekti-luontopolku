@@ -46,16 +46,18 @@ header{
 
 main {
     text-align: center;
-    padding: 30px 20px;
+    padding: 10px 20px;
 }
 
 h1 {
-    margin-bottom: 15px;
+    margin-top: 20px;
+    margin-bottom: 12px;
 }
 
 .info {
     font-size: 18px;
-    margin-bottom: 30px;
+    margin-top: 20px;
+    margin-bottom: 15px;
 }
 
 
@@ -63,15 +65,16 @@ h1 {
 
 .animal-image {
     display: block;
-    width: 200px;
-    height: 145px;
+    width: 250px;
+    height: 250px;
     object-fit: cover;
     margin: 5px auto 0;
     border-radius: 10px;
 }
 
 .animal {
-    margin-bottom: 45px;
+    margin-top: -15px;
+    margin-bottom: 5px;
 }
 
 .food-options {
@@ -80,6 +83,7 @@ h1 {
     align-items: center;
     gap: 25px;
     flex-wrap: wrap;
+    margin-top: 25px;
 }
 
 .food-item {
@@ -123,7 +127,6 @@ h1 {
     border: none;
     border-radius: 25px;
     padding: 12px 30px;
-    margin-top: 30px;
     cursor: pointer;
     transition: 0.2s;
     display: block;
@@ -179,4 +182,19 @@ h1 {
 #next-animal:hover {
     background-color: white;
     color: #5b7430;
+}
+/* pisteet näkyviin */
+.game-info {
+    display: flex;
+    justify-content: flex-start;
+    gap: 15px;
+    margin: 0 0 5px 25px;
+}
+
+.info-box {
+    background: #d9e3cf;
+    padding: 12px 20px;
+    border-radius: 15px;
+    font-weight: bold;
+    min-width: 140px;
 }

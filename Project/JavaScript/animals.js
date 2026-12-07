@@ -2,7 +2,7 @@
 const animals = [
     {
         name: "🐿️ Orava",
-        image: "../Kuvat/Orava.jpg",
+        image: "../Kuvat/Elaimet/Orava.jpg",
         alt :"Orava",
         foods: [
             { name: "Käpy", image: "käpy.jpg", correct: true },
@@ -24,15 +24,77 @@ const animals = [
             { name: "Käpy", image: "käpy.jpg", correct: false }
         ]
     }
+     ,
+    {
+        name: "🐾 Ahma",
+        image: "../Kuvat/Eläimet/luontopolkupeli-kuvat/ahmakuva.jpg",
+        alt: "Ahma",
+        foods: [
+            { name: "Käpy", image: "käpy.jpg", correct: false },
+            { name: "Jänis", image: "jäniskuva.jpg", correct: true },
+            { name: "Hiiri", image: "hiiri.jpg", correct: true },
+            { name: "Riekko", image: "riekko.jpg", correct: true },
+            { name: "Mustikka", image: "mustikka.jpg", correct: true }
+            
+        ]
+    }
+    ,
+    {
+        name: "🦊 Kettu",
+        image: "../Kuvat/Eläimet/luontopolkupeli-kuvat/kettukuva.jpg",
+        alt: "Kettu",
+        foods: [
+            { name: "Hiiri", image: "hiiri.jpg", correct: true },
+            { name: "Jänis", image: "jäniskuva.jpg", correct: true },
+            { name: "Mustikka", image: "mustikka.jpg", correct: true },
+            { name: "Linnunmunat", image: "linnunmunat.jpg", correct: true },
+            { name: "Käpy", image: "käpy.jpg", correct: false }
+        ]
+    }
+       ,
+    {
+        name: " 🐱 Ilves",
+        image: "../Kuvat/Eläimet/luontopolkupeli-kuvat/ilveskuva.jpg",
+        alt: "Ilves",
+        foods: [
+            { name: "Hiiri", image: "hiiri.jpg", correct: true },
+            { name: "Riekko", image: "riekko.jpg", correct: true },
+            { name: "Poro", image: "peura.jpg", correct: true },
+            { name: "Puolukka", image: "puolukka.jpg", correct: false },
+            { name: "Jänis", image: "jäniskuva.jpg", correct: true }
+        ]
+    }
+     ,
+    {
+        name: "🫎 Hirvi",
+        image: "../Kuvat/Eläimet/luontopolkupeli-kuvat/hirvikuva.jpg",
+        alt: "Hirvi",
+        foods: [
+            { name: "Koivun lehdet", image: "puidenlehdet.jpg", correct: true },
+            { name: "Männyn oksat", image: "mäntyoksat.jpg", correct: true },
+            { name: "Mustikka", image: "mustikka.jpg", correct: true },
+            { name: "Kastemato", image: "kastemato.jpg", correct: false },
+            { name: "Linnunmunat", image: "linnunmunat.jpg", correct: false }
+        ]
+    }
+
 ];
-const foodOptions = document.querySelector("#food-options");
 const foodImageFolder = "../Kuvat/Eläimet/luontopolkupeli-kuvat/";
 
+
+const foodOptions = document.querySelector("#food-options");
+
+
 let currentAnimal = 0;
+let score = 0;
+let moves = 0;
+
+const scoreDisplay = document.querySelector("#score");
+const movesDisplay = document.querySelector("#moves");
 
 
 
-// Lisätään jokaiselle ruokakortille klikkaustoiminto
+
 function showFoods() {
 
     foodOptions.innerHTML = "";
@@ -65,11 +127,10 @@ function showFoods() {
     });
 
 }
-//*Ensimmäisen eläimen ruoka*//
+
 showFoods();
 
 
-// * Vastausten tarkistus
 
 const checkButton = document.querySelector("#check-answers");
 const feedback = document.querySelector("#feedback");
@@ -86,9 +147,14 @@ checkButton.addEventListener("click", function() {
             return food.classList.contains("correct");
         })
     ) {
+        score++;
+        scoreDisplay.textContent = score;
         feedback.textContent = "Hienosti tehty! Kaikki vastaukset oikein! 🎉";
         nextButton.hidden = false;
+        checkButton.disabled = true;
     } else {
+        moves++;
+        movesDisplay.textContent = moves;
     feedback.textContent = "Yritä vielä! Löydätkö oikeat ruoat? 😊";
     nextButton.hidden = true;
 
@@ -103,21 +169,32 @@ checkButton.addEventListener("click", function() {
     }
 
 });
-/*Eläinten vaihtaminen*/
+
+//*Eläinten vaihtaminen
 
 nextButton.addEventListener("click", function() {
 
-    currentAnimal++;
+    if (currentAnimal < animals.length - 1) {
 
-    document.querySelector("#animal-name").textContent = animals[currentAnimal].name;
+        currentAnimal++;
 
-    document.querySelector("#animal-image").src = animals[currentAnimal].image;
+        document.querySelector("#animal-name").textContent = animals[currentAnimal].name;
 
-    document.querySelector("#animal-image").alt = animals[currentAnimal].alt;
+        document.querySelector("#animal-image").src = animals[currentAnimal].image;
 
-    nextButton.hidden = true;
-    feedback.textContent = "";
+        document.querySelector("#animal-image").alt = animals[currentAnimal].alt;
 
-    showFoods();
-    
+        nextButton.hidden = true;
+        feedback.textContent = "";
+        checkButton.disabled = false;
+
+        showFoods();
+
+    } else {
+
+        feedback.textContent = "Peli päättyi! Hienosti pelattu! 🎉";
+        nextButton.hidden = true;
+
+    }
+
 });
