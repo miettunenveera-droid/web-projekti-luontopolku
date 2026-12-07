@@ -110,6 +110,10 @@ function nextMushroom() {
     }
 
     if (mushroomDeck.length === 0) {
+        sessionStorage.setItem(
+            "mushroomScore",
+            score
+    );
 
         let message = "";
 
