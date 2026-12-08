@@ -402,3 +402,23 @@ h1{
 
 
 }
+.kaislikko {
+
+    position: absolute;
+
+    bottom: 80px;
+
+    font-size: 60px;
+
+    z-index: 3;
+}
+
+.vasen {
+
+    left: 10px;
+}
+
+.oikea {
+
+    right: 10px;
+}
