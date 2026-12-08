@@ -3,73 +3,73 @@ const kalat = [
     {
         nimi: "Ahven",
         kuva: "../Kuvat/Kalat/Ahven.jpg",
-        tieto: "Ahven on Suomen yleisimpiä petokaloja."
+        tieto: "Ahven on Suomen kansalliskala. Sitä tavataan lähes kaikissa Suomen järvissä ja rannikkovesissä."
     },
 
     {
         nimi: "Ankerias",
         kuva: "../Kuvat/Kalat/Ankerias.jpg",
-        tieto: "Ankerias voi vaeltaa tuhansia kilometrejä Sargassomerelle."
+        tieto: "Ankerias syntyy kaukana Sargassomerellä ja vaeltaa tuhansia kilometrejä Suomen vesistöihin."
     },
 
     {
         nimi: "Harjus",
         kuva: "../Kuvat/Kalat/Harjus.jpg",
-        tieto: "Harjus tunnetaan suuresta selkäevästään."
+        tieto: "Harjus tunnetaan suuresta ja värikkäästä selkäevästään. Sitä tavataan erityisesti Pohjois-Suomen joissa ja järvissä."
     },
 
     {
         nimi: "Hauki",
         kuva: "../Kuvat/Kalat/Hauki.jpg",
-        tieto: "Hauki on Suomen tunnetuimpia petokaloja."
+        tieto: "Hauki on Suomen tunnetuimpia petokaloja. Se voi kasvaa yli metrin pituiseksi."
     },
 
     {
         nimi: "Kirjolohi",
         kuva: "../Kuvat/Kalat/Kirjolohi.jpg",
-        tieto: "Kirjolohi on Suomeen istutettu lohikala."
+        tieto: "Kirjolohi ei ole Suomen alkuperäinen kalalaji, vaan sitä on tuotu Suomeen kasvatettavaksi ja istutettavaksi."
     },
 
     {
         nimi: "Kuha",
         kuva: "../Kuvat/Kalat/Kuha.jpg",
-        tieto: "Kuha viihtyy suurissa ja sameissa järvissä."
+        tieto: "Kuha näkee hyvin hämärässä vedessä. Siksi se saalistaa usein illalla ja yöllä."
     },
 
     {
         nimi: "Lahna",
         kuva: "../Kuvat/Kalat/Lahna.jpg",
-        tieto: "Lahna on yleinen särkikala Suomen vesissä."
+        tieto: "Lahna liikkuu usein suurissa parvissa. Se kuuluu Suomen yleisimpiin särkikaloihin."
     },
 
     {
         nimi: "Made",
         kuva: "../Kuvat/Kalat/Made.jpg",
-        tieto: "Made on Suomen ainoa makean veden turskakala."
+        tieto: "Made on Suomen ainoa makean veden turskakala. Se kutee keskellä talvea jään alla."
     },
 
     {
         nimi: "Muikku",
         kuva: "../Kuvat/Kalat/Muikku.png",
-        tieto: "Muikku on yksi Suomen tunnetuimmista saaliskaloista."
+        tieto: "Muikku on tärkeä saaliskala monissa Suomen järvissä. Sitä käytetään usein myös ruokana."
     },
 
     {
         nimi: "Nieriä",
         kuva: "../Kuvat/Kalat/Nieria.jpg",
-        tieto: "Nieriä viihtyy kylmissä ja puhtaissa vesissä."
+        tieto: "Nieriä viihtyy kylmissä ja puhtaissa vesissä. Suomessa sitä tavataan erityisesti Lapissa."
     },
 
     {
         nimi: "Särki",
         kuva: "../Kuvat/Kalat/Sarki.jpg",
-        tieto: "Särki kuuluu Suomen yleisimpiin kalalajeihin."
+        tieto: "Särki kuuluu Suomen yleisimpiin kalalajeihin. Sitä tavataan lähes kaikissa Suomen vesistöissä."
     },
 
     {
         nimi: "Taimen",
         kuva: "../Kuvat/Kalat/Taimen.jpg",
-        tieto: "Taimen on arvostettu suomalainen lohikala."
+        tieto: "Taimen voi elää sekä joissa, järvissä että meressä. Se on yksi Suomen arvostetuimmista urheilukaloista."
     }
 
 ];
@@ -138,6 +138,8 @@ function aloitaKalastus() {
 }
 
 function naytaEnsimmainenKala() {
+
+    tulos.style.display = "none";
 
     vastattu = false;
 
@@ -217,6 +219,8 @@ function oikeaVastaus() {
     kalasaalisKentta.textContent=kalasaalis;
     yrityksetKentta.textContent=yritykset
 
+    tulos.style.display = "block";
+
     tulos.innerHTML = `
         <h3>✅ Oikein!</h3>
 
@@ -240,6 +244,8 @@ function vaaraVastaus() {
 
     yritykset++;
     yrityksetKentta.textContent=yritykset;
+
+    tulos.style.display = "block";
 
     tulos.innerHTML = `
         <h3>❌ Väärin</h3>
@@ -319,15 +325,47 @@ function naytaLoppu() {
 
     loppu.style.display = "block";
 
+    let palaute = "";
+
+    if (kalasaalis >= 11) {
+
+        palaute =
+        "Kalojen tunnistaminen sujuu erinomaisesti! 🎣";
+
+    } else if (kalasaalis >= 8) {
+
+        palaute =
+        "Hienoa työtä! Tunnet jo monet Suomen kalalajit. 🐟";
+
+    } else if (kalasaalis >= 5) {
+
+        palaute =
+        "Hyvä yritys! Harjoittelemalla opit tunnistamaan lisää kaloja. 👍";
+
+    } else {
+
+        palaute =
+        "Jatka harjoittelua ja lähde uudelle kalareissulle! 🎣";
+    }
+
     lopputulos.innerHTML = `
-        Kalasaalis: ${kalasaalis}<br><br>
 
-        Pisteet: ${pisteet}<br><br>
+        🎣 Kalasaalis: ${kalasaalis} / 12
 
-        Yritykset: ${yritykset}
+        <br><br>
+
+        ⭐ Pisteet: ${pisteet}
+
+        <br><br>
+
+        🎯 Yritykset: ${yritykset}
+
+        <br><br>
+
+        <strong>${palaute}</strong>
+
     `;
 }
-
 uudestaanBtn.addEventListener(      //Uusi peli
     "click",
     function () {
