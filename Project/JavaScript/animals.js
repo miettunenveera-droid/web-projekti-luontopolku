@@ -136,6 +136,10 @@ const checkButton = document.querySelector("#check-answers");
 const feedback = document.querySelector("#feedback");
 const nextButton = document.querySelector("#next-animal");
 
+document.querySelector("#animal-name").textContent = animals[currentAnimal].name;
+document.querySelector("#animal-image").src = animals[currentAnimal].image;
+document.querySelector("#animal-image").alt = animals[currentAnimal].alt;
+
 checkButton.addEventListener("click", function() {
 
     const selectedFoods = document.querySelectorAll(".food-item.selected");
