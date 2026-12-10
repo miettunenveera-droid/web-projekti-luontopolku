@@ -125,7 +125,7 @@ let vastattu = false;
 ohjeBtn.addEventListener("click", function () {
 
     lueAaneen(
-        "Tervetuloa kalastamaan. Kalasta kala, tunnista laji ja kerää mahdollisimman suuri kalasaalis. Jokainen oikein tunnistettu kala kasvattaa kalasaalistasi ja tuo sinulle pisteitä."
+        "Tervetuloa kalastamaan. Kalasta kala, tunnista laji ja opi lisää Suomen kalalajeista. Kerää pisteitä ja kasvata kalasaalistasi matkan varrella."
     );
 
 });
@@ -165,8 +165,20 @@ function aloitaKalastus() {
 
 function naytaEnsimmainenKala() {
 
+   
     tulos.style.display = "none";
     kuunteleKalaBtn.style.display = "none";
+
+    v1.classList.remove("valittu-vastaus");
+    v2.classList.remove("valittu-vastaus");
+    v3.classList.remove("valittu-vastaus");
+
+    v1.classList.remove("vastattu");
+    v2.classList.remove("vastattu");
+    v3.classList.remove("vastattu");
+
+    tulos.classList.remove("tulos-oikein");
+    tulos.classList.remove("tulos-vaara");
 
     vastattu = false;
 
@@ -214,21 +226,24 @@ v3.textContent = vaihtoehdot[2];
     v1.onclick = function() {
 
     tarkistaVastaus(
-        vaihtoehdot[0]
+        vaihtoehdot[0],
+        v1
     );
 };
 
 v2.onclick = function() {
 
     tarkistaVastaus(
-        vaihtoehdot[1]
+        vaihtoehdot[1],
+        v2
     );
 };
 
 v3.onclick = function() {
 
     tarkistaVastaus(
-        vaihtoehdot[2]
+        vaihtoehdot[2],
+        v3
     );
 };
 }
@@ -245,16 +260,15 @@ function oikeaVastaus() {
 
     pisteetKentta.textContent=pisteet;
     kalasaalisKentta.textContent=kalasaalis;
-    yrityksetKentta.textContent=yritykset
+    yrityksetKentta.textContent=yritykset + " / 12";
+
+    tulos.classList.remove("tulos-vaara");
+    tulos.classList.add("tulos-oikein");
 
     tulos.style.display = "block";
 
     tulos.innerHTML = `
         <h3>✅ Oikein!</h3>
-
-        <p>
-            ${nykyinenKala.nimi} lisätty kalasaaliiseen.
-        </p>
 
         <p>
             ${nykyinenKala.tieto}
@@ -272,7 +286,10 @@ function vaaraVastaus() {
     vastattu = true;
 
     yritykset++;
-    yrityksetKentta.textContent=yritykset;
+    yrityksetKentta.textContent=yritykset + " / 12";
+
+    tulos.classList.remove("tulos-oikein");
+    tulos.classList.add("tulos-vaara");
 
     tulos.style.display = "block";
 
@@ -292,7 +309,13 @@ function vaaraVastaus() {
     kuunteleKalaBtn.style.display = "block";
 }
 
-function tarkistaVastaus(vastaus) {
+function tarkistaVastaus(vastaus, nappi) {
+
+    v1.classList.add("vastattu");
+    v2.classList.add("vastattu");
+    v3.classList.add("vastattu");
+
+    nappi.classList.add("valittu-vastaus");
 
     if (vastaus === nykyinenKala.nimi) {
 
@@ -380,7 +403,7 @@ function naytaLoppu() {
 
     lopputulos.innerHTML = `
 
-        🎣 Kalasaalis: ${kalasaalis} / 12
+      <strong>  🎣 Kalasaalis: ${kalasaalis} / 12
 
         <br><br>
 
@@ -388,9 +411,9 @@ function naytaLoppu() {
 
         <br><br>
 
-        🎯 Yritykset: ${yritykset}
+        🪝 Yritykset: ${yritykset}
 
-        <br><br>
+        <br><br> </strong>
 
         <strong>${palaute}</strong>
 

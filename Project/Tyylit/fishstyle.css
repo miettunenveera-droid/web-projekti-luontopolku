@@ -278,9 +278,9 @@ h1{
 
 .puukyltti {
 
-    background: #c79b5d;
+    background: #e2c9a2;
 
-    border: 6px solid #7a4d24;
+    border: 3px solid #c59b70;
 
     border-radius: 20px;
 
@@ -290,7 +290,7 @@ h1{
 
     margin: 0 auto 30px auto;
 
-    box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.10);
 }
 
 
@@ -423,51 +423,53 @@ h1{
     right: 10px;
 }
 
-#ohje-btn {
+.aani-btn {
+
+    background: transparent;
+
+    border: none;
+
+    color: #1a4d73;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
 
     display: block;
 
-    margin: 20px auto;
-
-    background: #f4f0d9;
-
-    border: 2px solid #8b5a2b;
-
-    color: #333;
-
-    padding: 10px 20px;
-
-    border-radius: 10px;
-
-    cursor: pointer;
-}
-
-#ohje-btn:hover {
-
-    background: #e8ddb2;
-}
-
-#kuuntele-kala-btn {
-
-    display: none;
-
     margin: 15px auto;
 
-    padding: 10px 20px;
-
-    background: #f4f0d9;
-
-    border: 2px solid #8b5a2b;
-
-    border-radius: 10px;
-
-    cursor: pointer;
-
-    color: #333;
+    padding: 5px;
 }
 
-#kuuntele-kala-btn:hover {
+.aani-btn:hover {
 
-    background: #e8ddb2;
+    background: rgba(79, 137, 168, 0.15);
+}
+
+.valittu-vastaus {
+
+    background: #123854 !important;
+}
+
+.vastattu {
+
+    pointer-events: none;
+}
+
+.tulos-oikein {
+
+    background: #dff5df !important;
+
+    border: 2px solid #7aba7a;
+}
+
+.tulos-vaara {
+
+    background: #f8dddd !important;
+
+    border: 2px solid #d47878;
 }
 
