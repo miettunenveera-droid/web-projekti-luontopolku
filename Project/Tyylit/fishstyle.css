@@ -422,3 +422,52 @@ h1{
 
     right: 10px;
 }
+
+#ohje-btn {
+
+    display: block;
+
+    margin: 20px auto;
+
+    background: #f4f0d9;
+
+    border: 2px solid #8b5a2b;
+
+    color: #333;
+
+    padding: 10px 20px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+}
+
+#ohje-btn:hover {
+
+    background: #e8ddb2;
+}
+
+#kuuntele-kala-btn {
+
+    display: none;
+
+    margin: 15px auto;
+
+    padding: 10px 20px;
+
+    background: #f4f0d9;
+
+    border: 2px solid #8b5a2b;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    color: #333;
+}
+
+#kuuntele-kala-btn:hover {
+
+    background: #e8ddb2;
+}
+

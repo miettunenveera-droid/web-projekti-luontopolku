@@ -92,6 +92,12 @@ const tulos = document.getElementById("tulos");
 
 const jatkaBtn = document.getElementById("jatka-btn");
 
+const ohjeBtn =
+document.getElementById("ohje-btn");
+
+const kuunteleKalaBtn =
+document.getElementById("kuuntele-kala-btn");
+
 const loppu =
 document.getElementById("loppu");
 
@@ -115,6 +121,26 @@ let kalasaalis = 0;
 let yritykset = 0;
 
 let vastattu = false;
+
+ohjeBtn.addEventListener("click", function () {
+
+    lueAaneen(
+        "Tervetuloa kalastamaan. Kalasta kala, tunnista laji ja kerää mahdollisimman suuri kalasaalis. Jokainen oikein tunnistettu kala kasvattaa kalasaalistasi ja tuo sinulle pisteitä."
+    );
+
+});
+
+kuunteleKalaBtn.addEventListener("click", function () {
+
+    lueAaneen(
+
+        nykyinenKala.nimi + ". " +
+
+        nykyinenKala.tieto
+
+    );
+
+});
 
 startBtn.addEventListener("click", aloitaKalastus);
 
@@ -140,6 +166,7 @@ function aloitaKalastus() {
 function naytaEnsimmainenKala() {
 
     tulos.style.display = "none";
+    kuunteleKalaBtn.style.display = "none";
 
     vastattu = false;
 
@@ -160,6 +187,7 @@ jaljellaOlevatKalat.splice(
 );
 
     kuva.src=nykyinenKala.kuva;
+    kuva.alt = nykyinenKala.nimi;
 
     let vaihtoehdot = [nykyinenKala.nimi];
 
@@ -234,6 +262,7 @@ function oikeaVastaus() {
     `;
 
     jatkaBtn.style.display="inline-block";
+    kuunteleKalaBtn.style.display = "block";
 }
 
 function vaaraVastaus() {
@@ -260,6 +289,7 @@ function vaaraVastaus() {
     `;
 
     jatkaBtn.style.display="inline-block";
+    kuunteleKalaBtn.style.display = "block";
 }
 
 function tarkistaVastaus(vastaus) {
@@ -374,3 +404,15 @@ uudestaanBtn.addEventListener(      //Uusi peli
 
     }
 );
+
+function lueAaneen(teksti) {
+
+    speechSynthesis.cancel();
+
+    const puhe =
+        new SpeechSynthesisUtterance(teksti);
+
+    puhe.lang = "fi-FI";
+
+    speechSynthesis.speak(puhe);
+}
