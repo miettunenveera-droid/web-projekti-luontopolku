@@ -125,7 +125,9 @@ function showFoods() {
         foodItem.appendChild(name);
 
         foodItem.addEventListener("click", function() {
-            foodItem.classList.toggle("selected");
+        foodItem.classList.toggle("selected");
+        speakText(food.name);
+
         });
 
         foodOptions.appendChild(foodItem);
@@ -141,6 +143,25 @@ showFoods();
 const checkButton = document.querySelector("#check-answers");
 const feedback = document.querySelector("#feedback");
 const nextButton = document.querySelector("#next-animal");
+
+function speakText(text) {
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "fi-FI";
+
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(speech);
+}
+
+   const animalImage = document.querySelector("#animal-image");
+   const animalName = document.querySelector("#animal-name");
+
+   animalImage.addEventListener("click", function() {
+    speakText(animals[currentAnimal].alt);
+});
+
+   animalName.addEventListener("click", function() {
+    speakText(animals[currentAnimal].alt);
+});
 
 document.querySelector("#animal-name").textContent = animals[currentAnimal].name;
 document.querySelector("#animal-image").src = animals[currentAnimal].image;
@@ -216,6 +237,11 @@ nextButton.addEventListener("click", function() {
         feedback.textContent = `🎉 Peli päättyi, hienosti pelattu!     Pisteet: ${score} / 10    Yritykset: ${moves}`;
 
      nextButton.hidden = true;
+
+        speakText(
+            `Peli päättyi! Hienosti pelattu! Pisteesi ovat ${score} kymmenestä. Väärien yritysten määrä on ${moves}.`
+        );
+
 
 }
 
