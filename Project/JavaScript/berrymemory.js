@@ -36,11 +36,11 @@ const berries = [
     },
 
     {
-        berry: "Pihlaja",
+        berry: "Pihlajanmarja",
         image: "../Kuvat/Marjat/Pihlaja.jpg"
     },
     {
-        berry: "Pihlaja",
+        berry: "Pihlajanmarja",
         image: "../Kuvat/Marjat/Pihlaja2.jpg"
     },
 
@@ -88,9 +88,21 @@ const messageElement = document.getElementById("message");
 const restartButton = document.getElementById("restartBtn");
 
 function speakBerry(name) {
+
     const speech = new SpeechSynthesisUtterance(name);
+
     speech.lang = "fi-FI";
     speech.rate = 0.9;
+
+    const voices = speechSynthesis.getVoices();
+
+    const finnishVoice = voices.find(
+    voice => voice.lang.startsWith("fi")
+    );
+
+    if (finnishVoice) {
+        speech.voice = finnishVoice;
+    }
 
     speechSynthesis.cancel();
     speechSynthesis.speak(speech);
@@ -178,20 +190,29 @@ function checkMatch() {
 
     } else {
 
-        lockBoard = true;
+    score -= 1;
 
-        setTimeout(() => {
-
-            firstCard.innerHTML =
-                `<div class="card-back">🫐</div>`;
-
-            secondCard.innerHTML =
-                `<div class="card-back">🫐</div>`;
-
-            resetTurn();
-
-        }, 3000);
+    if (score < 0) {
+        score = 0;
     }
+
+    scoreElement.textContent = score;
+
+    lockBoard = true;
+
+    setTimeout(() => {
+
+        firstCard.innerHTML =
+            `<div class="card-back">🫐</div>`;
+
+        secondCard.innerHTML =
+            `<div class="card-back">🫐</div>`;
+
+        resetTurn();
+
+    }, 1000);
+
+}
 }
 
 function resetTurn() {
