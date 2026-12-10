@@ -2,7 +2,7 @@
 const animals = [
     {
         name: "🐿️ Orava",
-        image: "../Kuvat/Elaimet/Orava.jpg",
+        image: "../Kuvat/Eläimet/luontopolkupeli-kuvat/oravakuva.jpg",
         alt :"Orava",
         foods: [
             { name: "Käpy", image: "käpy.jpg", correct: true },
