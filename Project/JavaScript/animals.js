@@ -203,13 +203,17 @@ nextButton.addEventListener("click", function() {
         feedback.textContent = "";
         checkButton.disabled = false;
 
+    if (currentAnimal === animals.length - 1) {
+        nextButton.textContent = "Siirry tuloksiin";
+
+    } else {
+    nextButton.textContent = "Seuraava eläin";
+}
+
         showFoods();
     } else {
 
-        feedback.textContent = `🎉 Peli päättyi! Hienosti pelattu!
-
-     Pisteet: ${score} / 10
-     Yritykset: ${moves}`;
+        feedback.textContent = `🎉 Peli päättyi, hienosti pelattu!     Pisteet: ${score} / 10    Yritykset: ${moves}`;
 
      nextButton.hidden = true;
 
