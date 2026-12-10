@@ -4,6 +4,7 @@ const animals = [
         name: "🐿️ Orava",
         image: "../Kuvat/Eläimet/luontopolkupeli-kuvat/oravakuva.jpg",
         alt :"Orava",
+        points: 1,
         foods: [
             { name: "Käpy", image: "käpy.jpg", correct: true },
             { name: "Koivun lehdet", image: "puidenlehdet.jpg", correct: false },
@@ -16,6 +17,7 @@ const animals = [
         name: "🐻 Karhu",
         image: "../Kuvat/Eläimet/luontopolkupeli-kuvat/karhukuva.jpg",
         alt : "Karhu",
+        points: 1,
           foods: [
             { name: "Mustikka", image: "mustikka.jpg", correct: true },
             { name: "Puolukka", image: "puolukka.jpg", correct: true },
@@ -29,6 +31,7 @@ const animals = [
         name: "🐾 Ahma",
         image: "../Kuvat/Eläimet/luontopolkupeli-kuvat/ahmakuva.jpg",
         alt: "Ahma",
+        points: 2,
         foods: [
             { name: "Käpy", image: "käpy.jpg", correct: false },
             { name: "Jänis", image: "jäniskuva.jpg", correct: true },
@@ -43,6 +46,7 @@ const animals = [
         name: "🦊 Kettu",
         image: "../Kuvat/Eläimet/luontopolkupeli-kuvat/kettukuva.jpg",
         alt: "Kettu",
+        points: 2,
         foods: [
             { name: "Hiiri", image: "hiiri.jpg", correct: true },
             { name: "Jänis", image: "jäniskuva.jpg", correct: true },
@@ -56,6 +60,7 @@ const animals = [
         name: " 🐱 Ilves",
         image: "../Kuvat/Eläimet/luontopolkupeli-kuvat/ilveskuva.jpg",
         alt: "Ilves",
+        points: 2,
         foods: [
             { name: "Hiiri", image: "hiiri.jpg", correct: true },
             { name: "Riekko", image: "riekko.jpg", correct: true },
@@ -69,6 +74,7 @@ const animals = [
         name: "🫎 Hirvi",
         image: "../Kuvat/Eläimet/luontopolkupeli-kuvat/hirvikuva.jpg",
         alt: "Hirvi",
+        points: 2,
         foods: [
             { name: "Koivun lehdet", image: "puidenlehdet.jpg", correct: true },
             { name: "Männyn oksat", image: "mäntyoksat.jpg", correct: true },
@@ -151,14 +157,19 @@ checkButton.addEventListener("click", function() {
             return food.classList.contains("correct");
         })
     ) {
-        score++;
+        score += animals[currentAnimal].points;
         scoreDisplay.textContent = score;
+        scoreDisplay.textContent = score;
+
         feedback.textContent = "Hienosti tehty! Kaikki vastaukset oikein! 🎉";
         nextButton.hidden = false;
         checkButton.disabled = true;
     } else {
         moves++;
         movesDisplay.textContent = moves;
+        score = Math.max(0, score - 1);
+        scoreDisplay.textContent = score;
+
     feedback.textContent = "Yritä vielä! Löydätkö oikeat ruoat? 😊";
     nextButton.hidden = true;
 
@@ -193,12 +204,16 @@ nextButton.addEventListener("click", function() {
         checkButton.disabled = false;
 
         showFoods();
-
     } else {
 
-        feedback.textContent = "Peli päättyi! Hienosti pelattu! 🎉";
-        nextButton.hidden = true;
+        feedback.textContent = `🎉 Peli päättyi! Hienosti pelattu!
 
-    }
+     Pisteet: ${score} / 10
+     Yritykset: ${moves}`;
+
+     nextButton.hidden = true;
+
+}
+
 
 });
