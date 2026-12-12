@@ -1,16 +1,39 @@
+const mushroom =
+    Number(sessionStorage.getItem("mushroomScore")) || 0;
 
-document.getElementById("mushroomScore")
-    .textContent =
-    sessionStorage.getItem("mushroomScore") || "-";
+const berry =
+    Number(sessionStorage.getItem("berryScore")) || 0;
 
-document.getElementById("berryScore")
-    .textContent =
-    sessionStorage.getItem("berryScore") || "-";
+const fish =
+    Number(sessionStorage.getItem("fishScore")) || 0;
 
-document.getElementById("animalScore")
-    .textContent =
-    sessionStorage.getItem("animalScore") || "-";
+const tree =
+    Number(sessionStorage.getItem("treeScore")) || 0;
 
-document.getElementById("animalScore")
-    .textContent =
-    sessionStorage.getItem("treeScore") || "-";
+const animal =
+    Number(sessionStorage.getItem("animalScore")) || 0;
+
+const total =
+    mushroom +
+    berry +
+    fish +
+    tree +
+    animal;
+
+document.getElementById("mushroomScore").textContent =
+    mushroom;
+
+document.getElementById("berryScore").textContent =
+    berry;
+
+document.getElementById("fishScore").textContent =
+    fish;
+
+document.getElementById("treeScore").textContent =
+    tree;
+
+document.getElementById("animalScore").textContent =
+    animal;
+
+document.getElementById("totalScore").textContent =
+    total;
