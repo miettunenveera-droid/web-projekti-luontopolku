@@ -39,3 +39,25 @@ header{
     background-color: white;
     color: #5b7430;
 }
+
+.lahde-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+ .lahde-box {
+    background-color: #d9e3cf;
+    border: 2px solid #5b7430;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: left;
+}
+
+ .lahde-box h2 {
+    font-size: 20px;
+    color: #5b7430;
+    margin-bottom: 10px;
+}

@@ -61,8 +61,8 @@
             </div>
 
             <div class="stat-box">
-                🎯 Yritykset:
-                <span id="yritykset">0</span>
+                🪝 Yritykset:
+                <span id="yritykset">0 / 12</span>
             </div>
 
         </section>
@@ -72,21 +72,30 @@
         ====================== -->
 
         <section class="game-area">
+            
+            <div class="kaislikko vasen">🌾🌾🌾</div>
+            <div class="kaislikko oikea">🌾🌾🌾</div>
 
             <!-- ALOITUSNÄKYMÄ -->
 
             <div id="aloitus">
 
-                <h1>Tervetuloa kalastamaan!</h1>
+                <div class="puukyltti">
+                    <h1>Tervetuloa kalastamaan!</h1>
+                    <p class="intro">
 
-                <p class="intro">
+                    Kalasta kala, tunnista laji ja opi lisää Suomen kalalajeista.
 
-                    Kalasta kala, tunnista laji ja kerää
-                    mahdollisimman suuri kalasaalis.
+                    Kerää pisteitä ja kasvata kalasaalistasi matkan varrella.
+                    </p>
 
-                    Jokainen oikein tunnistettu kala kasvattaa kalasaalistasi ja tuo sinulle pisteitä.
+                </div>
 
-                </p>
+                <button id="ohje-btn"
+                        class="aani-btn">
+
+                    🔊 Kuuntele ohjeet
+                </button>
 
                 <button class="start-btn" id="start-btn">
 
@@ -139,7 +148,16 @@
 
                 </div>
 
+
+
                 <div id="tulos"></div>
+
+                <button id="kuuntele-kala-btn"
+                        class="aani-btn">
+
+
+                    🔊 Kuuntele tieto kalasta
+                </button>
 
                 <button
                     id="jatka-btn"
@@ -148,6 +166,19 @@
                     🎣 Jatka onkimista
                 </button>
 
+            </div>
+
+            <div id="loppu">
+                <div class="puukyltti">
+                    <h1>🎣 Kalareissu päättyi!</h1>
+                    <p id="lopputulos"></p>
+                </div>
+                <button 
+                    id="uudestaan-btn"
+                    class="start-btn">
+                
+                    🎣 Aloita uusi kalaretki
+                </button>
             </div>
 
         </section>

@@ -168,6 +168,9 @@ function startGame() {
 }
 
 function endGame() {
+    sessionStorage.setItem(
+        "treeScore", score
+    );
     locked = true;
     removeLeaf();
     finalScoreEl.textContent = score;

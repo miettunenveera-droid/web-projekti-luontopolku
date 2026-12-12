@@ -184,6 +184,10 @@ function checkMatch() {
             resetTurn();
 
             if (pairs === 8) {
+                sessionStorage.setItem(
+                "berryScore",
+                score
+            );
                 messageElement.textContent =
                     `Mahtavaa! Löysit kaikki marjaparit!`;
             }

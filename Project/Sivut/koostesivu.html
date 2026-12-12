@@ -1,44 +1,82 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../Tyylit/koostestyle.css">
     <title>Pisteet</title>
+
+    <link rel="stylesheet" href="../Tyylit/koostestyle.css">
 </head>
+
 <body>
-    <header>
+
+<header>
+
     <div class="logo">🌿 Luontopolku</div>
 
-   <nav>
+    <nav>
         <a href="index.html" class="takaisin-btn">
             ⬅ Takaisin Luontopolulle
         </a>
     </nav>
 
-    </div>
-
 </header>
 
+<h1 class="title">🏆 Omat saavutukset</h1>
+
+<section class="score-container">
+
     <div class="info-box">
-        🍄 Sienipeli:
+        🍄
+        <h3>Sienipeli</h3>
         <span id="mushroomScore">0</span>
     </div>
-        <div class="info-box">
-        🫐 Marjamuistipeli:
-        <span id="mushroomScore">0</span>
+
+    <div class="info-box">
+        🫐
+        <h3>Marjamuistipeli</h3>
+        <span id="berryScore">0</span>
     </div>
-        <div class="info-box">
-        🐟 Kalastuspeli:
-        <span id="mushroomScore">0</span>
+
+    <div class="info-box">
+        🐟
+        <h3>Kalastuspeli</h3>
+        <span id="fishScore">0</span>
     </div>
-        <div class="info-box">
-        🍃 Puiden lehtien lajittelupeli:
-        <span id="mushroomScore">0</span>
+
+    <div class="info-box">
+        🍃
+        <h3>Lehtipeli</h3>
+        <span id="treeScore">0</span>
     </div>
-            <div class="info-box">
-        🍃 Eläinpeli:
-        <span id="mushroomScore">0</span>
+
+    <div class="info-box">
+        🦊
+        <h3>Eläinpeli</h3>
+        <span id="animalScore">0</span>
     </div>
+
+</section>
+
+<section class="total-container">
+
+    <div class="total-box">
+
+        <h2>🏆 Yhteispisteet</h2>
+
+        <span id="totalScore">0</span>
+
+        <p class="achievement">
+            Mahtavaa työtä luonnon tutkija!
+        </p>
+
+    </div>
+
+</section>
+
+<script src="../Javascript/kooste.js"></script>
+
 </body>
+
 </html>
