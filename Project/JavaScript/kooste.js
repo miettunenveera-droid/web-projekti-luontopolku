@@ -10,3 +10,7 @@ document.getElementById("berryScore")
 document.getElementById("animalScore")
     .textContent =
     sessionStorage.getItem("animalScore") || "-";
+
+document.getElementById("animalScore")
+    .textContent =
+    sessionStorage.getItem("treeScore") || "-";
