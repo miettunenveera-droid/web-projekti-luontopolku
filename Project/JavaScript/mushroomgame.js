@@ -25,7 +25,7 @@ const mushrooms = [
 },
 
 {
-    name: "Punikkitatti",
+    name: "Koivunpunikkitatti",
     image: "../Kuvat/Sienet/punikkitatti.jpg",
     edible: true
 },
