@@ -151,6 +151,11 @@ function speakText(text) {
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(speech);
 }
+const instructionButton = document.querySelector("#speak-instructions");
+
+instructionButton.addEventListener("click", function() {
+    speakText("Valitse kaikki ruoat, joita eläin syö. Kun olet valmis, paina Tarkista vastaukset -painiketta.");
+});
 
    const animalImage = document.querySelector("#animal-image");
    const animalName = document.querySelector("#animal-name");

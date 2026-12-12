@@ -198,3 +198,11 @@ h1 {
     font-weight: bold;
     min-width: 140px;
 }
+
+.audio-hint {
+    color: #5b7430;
+    font-size: 14px;
+    text-align: center;
+    margin: 10px 0;
+    font-weight: bold;
+}
