@@ -374,6 +374,11 @@ function alustaKalat() {
 
 function naytaLoppu() {
 
+    sessionStorage.setItem(
+        "fishScore" ,
+        pisteet
+    );
+
     peli.style.display = "none";
 
     loppu.style.display = "block";
