@@ -232,7 +232,13 @@ nextButton.addEventListener("click", function() {
 }
 
         showFoods();
+        
     } else {
+
+        sessionStorage.setItem(
+            "animalScore",
+            score
+        );
 
         feedback.textContent = `🎉 Peli päättyi, hienosti pelattu!     Pisteet: ${score} / 10    Yritykset: ${moves}`;
 
