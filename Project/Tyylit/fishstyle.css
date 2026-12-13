@@ -1,475 +1,212 @@
-/* =========================
-   YLEISET ASETUKSET
-   ========================= */
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+/* Yleiset asetukset */
+* {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
 }
 
-body{
-    font-family:Arial, Helvetica, sans-serif;
-    background:#f5f3ed;
-    color:#111;
-    padding-bottom: 60px;
+body {
+ font-family: Arial, Helvetica, sans-serif;
+ background: #f5f3ed;
+ color: #111;
+ padding-bottom: 60px;
 }
 
-/* =========================
-   YLÄPALKKI (HEADER)
-   Sisältää pelin nimen
-   ja takaisin-painikkeen
-   ========================= */
-
-header{
-    background:#5b7430;
-    height:64px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:0 25px;
+/* Ylapalkki */
+header {
+ background: #5b7430;
+ height: 64px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ padding: 0 25px;
 }
-
-/* Pelin nimi vasemmassa reunassa */
-
-.logo{
-    color:white;
-    font-size:22px;
-}
-
-/* Takaisin-painike oikeassa reunassa */
-
-.takaisin-btn{
-    text-decoration:none;
-    color:white;
-    border:2px solid white;
-    padding:8px 16px;
-    border-radius:20px;
-    transition:0.2s;
-}
-
-/* Hover-efekti painikkeelle */
-
-.takaisin-btn:hover{
-    background:white;
-    color:#5b7430;
-}
-
-/* =========================
-   PÄÄSISÄLTÖ
-   ========================= */
-
-main{
-    text-align:center;
-    padding-top:40px;
-}
-
-/* Sivun pääotsikko */
-
-h1{
-    margin-bottom:15px;
-}
-
-/* Kuvausteksti otsikon alla */
-
-.intro{
-    font-size:18px;
-    margin-bottom:30px;
-}
-/* =========================
-   TILASTOLAATIKOT
-========================= */
-
-.stats {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    margin-top: 5px;
-    margin-bottom: 25px;
-}
-
-.stat-box {
-    background: #d4dbc7;
-    padding: 15px 25px;
-    border-radius: 16px;
-    font-weight: bold;
-    font-size: 20px;
-    min-width: 180px;
-    text-align: center;
-}
-
-/* =========================
-   PELIALUE
-========================= */
-
-.game-area {
-
-    width: 80%;
-    max-width: 1000px;
-
-    margin: 0 auto;
-
-    background: #a7d8e8;
-
-    border-radius: 60px;
-
-    padding: 50px;
-
-    min-height: 700px;
-
-    position: relative;
-    z-index: 1;
-}
-
-/* Hieman vesimäistä ilmettä */
-
-.game-area::after {
-
-    content: "";
-
-    position: absolute;
-
-    left: 0;
-    right: 0;
-    bottom: 0;
-
-    height: 90px;
-
-    background: #e8ddb2;
-
-    border-bottom-left-radius: 60px;
-    border-bottom-right-radius: 60px;
-
-    z-index: 0;
-}
-
-/* =========================
-   ALOITA ONKIMINEN NAPPI
-========================= */
-
-.start-btn {
-
-    background: #129ad6;
-
-    border: none;
-
-    color: white;
-
-    font-size: 28px;
-
-    padding: 25px 70px;
-
-    border-radius: 15px;
-
-    cursor: pointer;
-
-    margin-top: 50px;
-
-    transition: 0.2s;
-}
-
-.start-btn:hover {
-
-    background: #0d82b4;
-}
-#tarppi,
-#peli {
-
-    display:none;
-}
-
-#kala-kuva {
-
-    max-width:420px;
-
-    max-height: 280px;
-    width: auto;
-    height: auto;
-
-    object-fit: contain;
-
-    margin-bottom:30px;
-}
-
-.vaihtoehdot {
-
-    display:flex;
-
-    justify-content:center;
-
-    gap:15px;
-
-    margin-top:30px;
-}
-
-.vaihtoehto-btn {
-
-    background: #1f5f8b;
-
-    color:white;
-
-    border:none;
-
-    padding:15px 25px;
-
-    border-radius:10px;
-
-    cursor:pointer;
-}
-
-.vaihtoehto-btn:hover {
-
-    background:#123854;
-}
-
-
-
-#jatka-btn {
-    display: none;
-
-    margin-top: 20px;
-
-    padding: 12px 30px;
-    font-size: 18px;
-    position: relative;
-    z-index: 10;
-}
-
-#loppu {
-
-    display: none;
-}
-
-#tulos  {
-
-    display: none;
-
-    margin-top: 25px;
-
-    padding: 15px;
-
-    background: #dff2f9;
-
-    border-radius: 15px;
-
-    max-width: 400px;
-
-    margin-left: auto;
-
-    margin-right: auto;
-
-    line-height: 1.5;
-    font-size: 15px;
-}
-
-#tulos h3 {
-
-    margin-bottom: 10px;
-}
-
-#aloitus,
-#tarppi,
-#peli,
-#loppu {
-
-    position: relative;
-    z-index: 2;
-}
-
-.puukyltti {
-
-    background: #e2c9a2;
-
-    border: 3px solid #c59b70;
-
-    border-radius: 20px;
-
-    padding: 25px;
-
-    max-width: 500px;
-
-    margin: 0 auto 30px auto;
-
-    box-shadow: 0 3px 6px rgba(0,0,0,0.10);
-}
-
-
-
-@media (max-width: 768px) {  /*mobiili*/
-
-    header {
-
-    height: 60px;
-
-    padding: 0 10px;
-}
-
-.logo {
-
-    font-size: 16px;
-}
-
+.logo { color: white; font-size: 22px; }
 .takaisin-btn {
-
-    padding: 6px 10px;
-
-    font-size: 13px;
-
-    border-radius: 12px;
+ text-decoration: none;
+ color: white;
+ border: 2px solid white;
+ padding: 8px 16px;
+ border-radius: 20px;
+ transition: 0.2s;
 }
-    
-    
-    main {
+.takaisin-btn:hover { background: white; color: #5b7430; }
 
-        padding-top: 15px;
-    }
+/* Sisalto ja tilastot */
+main { text-align: center; padding-top: 40px; }
+h1 { margin-bottom: 15px; }
+.intro { font-size: 18px; margin-bottom: 30px; }
+.stats {
+ display: flex;
+ justify-content: center;
+ gap: 20px;
+ margin-top: 5px;
+ margin-bottom: 25px;
+}
+.stat-box {
+ background: #d4dbc7;
+ padding: 15px 25px;
+ border-radius: 16px;
+ font-weight: bold;
+ font-size: 20px;
+ min-width: 180px;
+ text-align: center;
+}
 
-    .stats {
+/* Pelialue ja ranta */
+.game-area {
+ width: 80%;
+ max-width: 1000px;
+ margin: 0 auto;
+ background: #a7d8e8;
+ border-radius: 60px;
+ padding: 50px;
+ min-height: 700px;
+ position: relative;
+ z-index: 1;
+}
+.game-area::after {
+ content: "";
+ position: absolute;
+ left: 0;
+ right: 0;
+ bottom: 0;
+ height: 90px;
+ background: #e8ddb2;
+ border-bottom-left-radius: 60px;
+ border-bottom-right-radius: 60px;
+ z-index: 0;
+}
+#aloitus, #tarppi, #peli, #loppu {
+ position: relative;
+ z-index: 2;
+}
+#tarppi, #peli, #loppu { display: none; }
 
-        flex-direction: row;
+/* Aloitus- ja jatkopainikkeet */
+.start-btn {
+ background: #129ad6;
+ border: none;
+ color: white;
+ font-size: 28px;
+ padding: 25px 70px;
+ border-radius: 15px;
+ cursor: pointer;
+ margin-top: 50px;
+ transition: 0.2s;
+}
+.start-btn:hover { background: #0d82b4; }
+#jatka-btn {
+ display: none;
+ margin-top: 20px;
+ padding: 12px 30px;
+ font-size: 18px;
+ position: relative;
+ z-index: 10;
+}
 
-        flex-wrap: wrap;
+/* Kalan kuva ja vastausvaihtoehdot */
+#kala-kuva {
+ max-width: 420px;
+ max-height: 280px;
+ width: auto;
+ height: auto;
+ object-fit: contain;
+ margin-bottom: 30px;
+}
+.vaihtoehdot {
+ display: flex;
+ justify-content: center;
+ gap: 15px;
+ margin-top: 30px;
+}
+.vaihtoehto-btn {
+ background: #1f5f8b;
+ color: white;
+ border: none;
+ padding: 15px 25px;
+ border-radius: 10px;
+ cursor: pointer;
+}
+.vaihtoehto-btn:hover { background: #123854; }
+.valittu-vastaus { background: #123854 !important; }
+.vastattu { pointer-events: none; }
 
-        justify-content: center;
+/* Vastauspalaute */
+#tulos {
+ display: none;
+ margin-top: 25px;
+ padding: 15px;
+ background: #dff2f9;
+ border-radius: 15px;
+ max-width: 400px;
+ margin-left: auto;
+ margin-right: auto;
+ line-height: 1.5;
+ font-size: 15px;
+}
+#tulos h3 { margin-bottom: 10px; }
+.tulos-oikein {
+ background: #dff5df !important;
+ border: 2px solid #7aba7a;
+}
+.tulos-vaara {
+ background: #f8dddd !important;
+ border: 2px solid #d47878;
+}
 
-        gap: 10px;
-
-        margin-top: 0;
-
-        margin-bottom: 10px;
-    }
-
-    .stat-box {
-
-        min-width: 130px;
-
-        padding: 10px 15px;
-
-        font-size: 15px;
-    }
-
-    .game-area {
-
-        width: 95%;
-
-        padding: 20px;
-
-        min-height: 650px;
-    }
-
-    #kala-kuva {
-
-        max-width: 280px;
-
-        max-height: 220px;
-
-        width: auto;
-
-        height: auto;
-    }
-
-    .vaihtoehdot {
-
-        flex-direction: row;
-
-        flex-wrap: wrap;
-
-        justify-content: center;
-
-        gap: 10px;
-    }
-
-    .vaihtoehto-btn {
-
-        min-width: 100px;
-
-        padding: 12px 15px;
-
-        font-size: 14px;
-    }
-
-    #tulos {
-
-        max-width: 90%;
-    }
-
-    .start-btn {
-
-        font-size: 20px;
-
-        padding: 18px 40px;
-    }
-
-
+/* Puukyltit ja koristeet */
+.puukyltti {
+ background: #e2c9a2;
+ border: 3px solid #c59b70;
+ border-radius: 20px;
+ padding: 25px;
+ max-width: 500px;
+ margin: 0 auto 30px auto;
+ box-shadow: 0 3px 6px rgba(0,0,0,0.10);
 }
 .kaislikko {
-
-    position: absolute;
-
-    bottom: 80px;
-
-    font-size: 60px;
-
-    z-index: 3;
+ position: absolute;
+ bottom: 80px;
+ font-size: 60px;
+ z-index: 3;
 }
+.vasen { left: 10px; }
+.oikea { right: 10px; }
 
-.vasen {
-
-    left: 10px;
-}
-
-.oikea {
-
-    right: 10px;
-}
-
+/* Aanipainikkeet */
 .aani-btn {
-
-    background: transparent;
-
-    border: none;
-
-    color: #1a4d73;
-
-    font-size: 16px;
-
-    font-weight: bold;
-
-    cursor: pointer;
-
-    display: block;
-
-    margin: 15px auto;
-
-    padding: 5px;
+ background: transparent;
+ border: none;
+ color: #1a4d73;
+ font-size: 16px;
+ font-weight: bold;
+ cursor: pointer;
+ display: block;
+ margin: 15px auto;
+ padding: 5px;
 }
+.aani-btn:hover { background: rgba(79, 137, 168, 0.15); }
 
-.aani-btn:hover {
-
-    background: rgba(79, 137, 168, 0.15);
+/* Puhelin ja tabletti */
+@media (max-width: 768px) {
+ header { height: 60px; padding: 0 10px; }
+ .logo { font-size: 16px; }
+ .takaisin-btn { padding: 6px 10px; font-size: 13px; border-radius: 12px; }
+ main { padding-top: 15px; }
+ .stats {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 0;
+  margin-bottom: 10px;
+ }
+ .stat-box { min-width: 130px; padding: 10px 15px; font-size: 15px; }
+ .game-area { width: 95%; padding: 20px; min-height: 650px; }
+ #kala-kuva { max-width: 280px; max-height: 220px; width: auto; height: auto; }
+ .vaihtoehdot { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 10px; }
+ .vaihtoehto-btn { min-width: 100px; padding: 12px 15px; font-size: 14px; }
+ #tulos { max-width: 90%; }
+ .start-btn { font-size: 20px; padding: 18px 40px; }
 }
-
-.valittu-vastaus {
-
-    background: #123854 !important;
-}
-
-.vastattu {
-
-    pointer-events: none;
-}
-
-.tulos-oikein {
-
-    background: #dff5df !important;
-
-    border: 2px solid #7aba7a;
-}
-
-.tulos-vaara {
-
-    background: #f8dddd !important;
-
-    border: 2px solid #d47878;
-}
-
