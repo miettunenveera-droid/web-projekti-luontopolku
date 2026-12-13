@@ -1,191 +1,107 @@
 <!DOCTYPE html>
-
 <html lang="fi">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <!-- Responsiivisuus mobiililaitteille -->
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kalastuspeli</title>
-
-    <link rel="stylesheet"
-          href="../Tyylit/fishstyle.css">
-
+    <link rel="stylesheet" href="../Tyylit/fishstyle.css">
 </head>
 
 <body>
 
-    <!-- =========================
-         YLÄPALKKI
-    ========================= -->
+<!-- Yläpalkki -->
+<header>
+    <div class="logo">🐟 Kalastuspeli</div>
+    <a href="index.html" class="takaisin-btn">
+        ← Takaisin Luontopolulle
+    </a>
+</header>
 
-    <header>
+<main>
 
-        <div class="logo">
-            🐟 Kalastuspeli
+    
+    <section class="stats">
+        <div class="stat-box">
+            ⭐ Pisteet: <span id="pisteet">0</span>
+        </div>
+        <div class="stat-box">
+            🎣 Kalasaalis: <span id="kalasaalis">0</span>
+        </div>
+        <div class="stat-box">
+            🪝 Yritykset: <span id="yritykset">0 / 12</span>
+        </div>
+    </section>
+
+    <section class="game-area">
+
+        <div class="kaislikko vasen">🌾🌾🌾</div>
+        <div class="kaislikko oikea">🌾🌾🌾</div>
+
+        <!-- aloitus-->
+        <div id="aloitus">
+            <div class="puukyltti">
+                <h1>Tervetuloa kalastamaan!</h1>
+                <p class="intro">
+                    Kalasta kala, tunnista laji ja opi lisää Suomen kalalajeista.
+                    Kerää pisteitä ja kasvata kalasaalistasi matkan varrella.
+                </p>
+            </div>
+
+            <button id="ohje-btn" class="aani-btn" type="button">
+                🔊 Kuuntele ohjeet
+            </button>
+
+            <button id="start-btn" class="start-btn" type="button">
+                🎣 Aloita onkiminen
+            </button>
         </div>
 
-        <a href="index.html"
-           class="takaisin-btn">
+        
+        <div id="tarppi">
+            <h2>🎣 Odotetaan tärppiä...</h2>
+        </div>
 
-            ← Takaisin Luontopolulle
+        <!--peli -->
+        <div id="peli">
 
-        </a>
+            <img src="../Kuvat/Kalat/Ahven.jpg" alt="Tunnistettava kala" id="kala-kuva">
 
-    </header>
+            <h2>Mikä kala kuvassa on?</h2>
 
-    <!-- =========================
-         PÄÄSISÄLTÖ
-    ========================= -->
-
-    <main>
-
-        <!-- =====================
-             TILASTOT
-        ====================== -->
-
-        <section class="stats">
-
-            <div class="stat-box">
-                ⭐ Pisteet:
-                <span id="pisteet">0</span>
+            <div class="vaihtoehdot">
+                <button class="vaihtoehto-btn" id="v1" type="button"></button>
+                <button class="vaihtoehto-btn" id="v2" type="button"></button>
+                <button class="vaihtoehto-btn" id="v3" type="button"></button>
             </div>
 
-            <div class="stat-box">
-                🎣 Kalasaalis:
-                <span id="kalasaalis">0</span>
+            <!-- Vastauksen palaute -->
+            <div id="tulos" aria-live="polite"></div>
+
+            <button id="kuuntele-kala-btn" class="aani-btn" type="button">
+                🔊 Kuuntele tieto kalasta
+            </button>
+
+            <button id="jatka-btn" class="start-btn" type="button">
+                🎣 Jatka onkimista
+            </button>
+
+        </div>
+
+        
+        <div id="loppu">
+            <div class="puukyltti">
+                <h1>🎣 Kalareissu päättyi!</h1>
+                <p id="lopputulos"></p>
             </div>
 
-            <div class="stat-box">
-                🪝 Yritykset:
-                <span id="yritykset">0 / 12</span>
-            </div>
+            <button id="uudestaan-btn" class="start-btn" type="button">
+                🎣 Aloita uusi kalaretki
+            </button>
+        </div>
 
-        </section>
+    </section>
+</main>
 
-        <!-- =====================
-             PELIALUE
-        ====================== -->
-
-        <section class="game-area">
-            
-            <div class="kaislikko vasen">🌾🌾🌾</div>
-            <div class="kaislikko oikea">🌾🌾🌾</div>
-
-            <!-- ALOITUSNÄKYMÄ -->
-
-            <div id="aloitus">
-
-                <div class="puukyltti">
-                    <h1>Tervetuloa kalastamaan!</h1>
-                    <p class="intro">
-
-                    Kalasta kala, tunnista laji ja opi lisää Suomen kalalajeista.
-
-                    Kerää pisteitä ja kasvata kalasaalistasi matkan varrella.
-                    </p>
-
-                </div>
-
-                <button id="ohje-btn"
-                        class="aani-btn">
-
-                    🔊 Kuuntele ohjeet
-                </button>
-
-                <button class="start-btn" id="start-btn">
-
-                    🎣 Aloita onkiminen
-
-                </button>
-
-            </div>
-
-            <!-- TÄRPPI -->
-
-            <div id="tarppi">
-
-                <h2>
-
-                    🎣 Odotetaan tärppiä...
-
-                </h2>
-
-            </div>
-
-            <!-- PELINÄKYMÄ -->
-
-            <div id="peli">
-
-                <img
-                    src="../Kuvat/Kalat/Ahven.jpg"
-                    alt="Kalan kuva"
-                    id="kala-kuva">
-
-                <h2>
-
-                    Mikä kala kuvassa on?
-
-                </h2>
-
-                <div class="vaihtoehdot">
-
-                    <button class="vaihtoehto-btn" id="v1">
-                        
-                    </button>
-
-                    <button class="vaihtoehto-btn" id="v2">
-                        
-                    </button>
-
-                    <button class="vaihtoehto-btn" id="v3">
-                       
-                    </button>
-
-                </div>
-
-
-
-                <div id="tulos"></div>
-
-                <button id="kuuntele-kala-btn"
-                        class="aani-btn">
-
-
-                    🔊 Kuuntele tieto kalasta
-                </button>
-
-                <button
-                    id="jatka-btn"
-                    class="start-btn">
-
-                    🎣 Jatka onkimista
-                </button>
-
-            </div>
-
-            <div id="loppu">
-                <div class="puukyltti">
-                    <h1>🎣 Kalareissu päättyi!</h1>
-                    <p id="lopputulos"></p>
-                </div>
-                <button 
-                    id="uudestaan-btn"
-                    class="start-btn">
-                
-                    🎣 Aloita uusi kalaretki
-                </button>
-            </div>
-
-        </section>
-
-    </main>
-
-<script src="../JavaScript/fishgame.js"></script>  
+<script src="../JavaScript/fishgame.js"></script>
 </body>
-
 </html>
