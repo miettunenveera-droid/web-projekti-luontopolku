@@ -89,6 +89,20 @@ function speakMushroomName(name) {
     speechSynthesis.cancel();
     speechSynthesis.speak(speech);
 }
+function speakText(text) {
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "fi-FI";
+    speech.rate = 1.3;
+
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(speech);
+}
+const instructionButton = document.querySelector("#speak-instructions");
+
+instructionButton.addEventListener("click", function() {
+    speakText("Syötävä vai myrkyllinen? Tunnistatko Suomen yleisimpiä sieniä? Valitse, onko sieni syötävä vai myrkyllinen.");
+
+});
 
 function shuffleDeck() {
 
@@ -163,7 +177,7 @@ function nextMushroom() {
 
     document.getElementById("mushroomName").textContent =
         current.name;
-    speakMushroomName(current.name);
+    //speakMushroomName(current.name);
 
     document.getElementById("result").textContent = "";
 
@@ -185,6 +199,8 @@ function checkAnswer(answer) {
 
         score++;
 
+        speakText("Oikein! Hyvin tehty!")
+
         result.textContent =
             "✅ Hienoa! " +
             current.name +
@@ -195,6 +211,8 @@ function checkAnswer(answer) {
         result.className = "result correct";
 
     } else {
+
+         speakText("Väärin. Yritä uudelleen!")
 
         result.textContent =
             "❌ Väärin! " +
