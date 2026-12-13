@@ -177,7 +177,7 @@ function nextMushroom() {
 
     document.getElementById("mushroomName").textContent =
         current.name;
-    speakMushroomName(current.name);
+    //speakMushroomName(current.name);
 
     document.getElementById("result").textContent = "";
 
