@@ -148,6 +148,8 @@ function aloitaKalastus() {
 
     alustaKalat();
 
+    sessionStorage.setItem("fishScore", 0);
+
     aloitus.style.display = "none";
 
     tarppi.style.display = "block";
@@ -257,6 +259,8 @@ function oikeaVastaus() {
     pisteet++;
     kalasaalis++;
     yritykset++;
+
+    sessionStorage.setItem("fishScore", pisteet);
 
     pisteetKentta.textContent=pisteet;
     kalasaalisKentta.textContent=kalasaalis;
