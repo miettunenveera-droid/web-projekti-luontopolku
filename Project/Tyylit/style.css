@@ -274,10 +274,25 @@ h1{
         font-size: 32px;
     }
 
-    .author-card {
-        width: 100%;
+    .card-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .card {
+        width: 90%;
         max-width: 320px;
     }
 
-}
+    .task-content {
+        flex-direction: column;
+        text-align: center;
+    }
 
+    .task-image {
+        width: 150px;
+        height: 150px;
+    }
+
+}
