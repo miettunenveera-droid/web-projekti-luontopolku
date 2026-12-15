@@ -13,10 +13,10 @@ const finalScoreEl = document.getElementById("finalScore");
 
 // Puiden määrittely
 const TREES = [
-    { id: "koivu", name: "Koivu", img: "../Kuvat/puut/Koivu.png" },
-    { id: "vaahtera", name: "Vaahtera", img: "../Kuvat/puut/Vaahtera.png" },
-    { id: "tammi", name: "Tammi", img: "../Kuvat/puut/Tammi.png" },
-    { id: "kuusi", name: "Kuusi", img: "../Kuvat/puut/Kuusi.png" },
+    { id: "koivu", name: "Koivu", img: "../Kuvat/puut/koivu.png" },
+    { id: "vaahtera", name: "Vaahtera", img: "../Kuvat/puut/vaahtera.png" },
+    { id: "tammi", name: "Tammi", img: "../Kuvat/puut/tammi.png" },
+    { id: "kuusi", name: "Kuusi", img: "../Kuvat/puut/kuusi.png" },
 ];
 
 // Lehtien määrittely
